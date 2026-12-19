@@ -48,6 +48,12 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .rev{border-top:1px solid var(--line);padding:12px 0}
 .rev:first-child{border-top:0}
 a{color:var(--wine)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.stats b{display:block;font:700 22px Georgia,serif}.stats span{font-size:13px;color:var(--mute)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;height:110px;margin-top:16px}
+.week div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.week i{display:block;width:100%;min-height:3px;background:var(--wine);border-radius:6px 6px 2px 2px}
+.week span{font-size:12px;color:var(--mute)}
 .hero{background:var(--wine2);color:#fff;border-radius:22px;padding:22px 20px 20px;margin:4px 0 14px}
 .eyebrow{font-size:14px;opacity:.75}
 .hero h1{font:700 34px/1.05 Georgia,"Times New Roman",serif;margin:4px 0 18px}
@@ -74,7 +80,12 @@ const RA={RA1:["🍇","Vigne et climat",5],RA2:["🧫","Vinification",4],RA3:["�
 // État : progress[id] = {b: boîte 0..3, n: vues, w: erreurs}
 const KEY="wset2qcm_v1";
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
-S.p=S.p||{};S.best=S.best||0;S.exams=S.exams||[];
+S.p=S.p||{};S.best=S.best||0;S.exams=S.exams||[];S.days=S.days||{};S.ans=S.ans||0;
+// Temps passé : compté par tranches de 5 s quand l'appli est à l'écran et utilisée depuis moins de 2 min
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+let lastAct=Date.now();["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,()=>lastAct=Date.now(),{passive:true}));
+setInterval(()=>{if(document.visibilityState==="visible"&&Date.now()-lastAct<120000){const k=today();S.days[k]=(S.days[k]||0)+5;save()}},5000);
+const fmt=s=>{if(s>0&&s<60)return "< 1 min";s=Math.round(s/60);const h=Math.floor(s/60),m=s%60;return h?`${h} h ${String(m).padStart(2,"0")}`:`${m} min`};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const P=i=>S.p[i]||(S.p[i]={b:0,n:0,w:0});
 const app=document.getElementById("app");
@@ -103,9 +114,28 @@ function home(){
   ${errs?`<button class="big ghost" onclick="play('ERR')">Revoir mes erreurs<small>${errs} question${errs>1?"s":""} à retravailler</small></button>`:""}
   <h2>Par thème</h2>
   <div class="rows">${rows}</div>
-  <p class="mute center" style="margin-top:22px">Fonctionne sans connexion. Ta progression reste sur ce téléphone.<br><a href="#" onclick="sure(this,reset);return false">Remettre à zéro</a></p>`;
+  <button class="big ghost" style="margin-top:18px" onclick="settings()">Paramètres et statistiques<small>Temps passé : ${fmt(S.days[today()]||0)} aujourd’hui</small></button>
+  <p class="mute center" style="margin-top:14px">Fonctionne sans connexion. Ta progression reste sur ce téléphone.</p>`;
 }
-function reset(){S={p:{},best:0,exams:[]};save();home()}
+function reset(){S={p:{},best:0,exams:[],days:{},ans:0};save();home()}
+function settings(){
+  mode=null;clearInterval(window._t);
+  const d=S.days,tot=Object.values(d).reduce((a,b)=>a+b,0),t=today();
+  const week=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const k=x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");week.push([x.toLocaleDateString("fr-FR",{weekday:"short"}),d[k]||0])}
+  const wk=week.reduce((a,b)=>a+b[1],0),mx=Math.max(60,...week.map(w=>w[1])),nd=Object.keys(d).filter(k=>d[k]>=60).length;
+  const ex=S.exams,best=ex.length?Math.max(...ex):null,m=mastered(ALL);
+  app.innerHTML=`<div class="top"><button onclick="home()">‹ Accueil</button><span>Paramètres</span><span></span></div>
+  <h2 style="margin-top:6px">Temps passé</h2>
+  <div class="card"><div class="stats"><div><b>${fmt(d[t]||0)}</b><span>aujourd’hui</span></div><div><b>${fmt(wk)}</b><span>7 derniers jours</span></div><div><b>${fmt(tot)}</b><span>au total</span></div></div>
+  <div class="week">${week.map(w=>`<div><i style="height:${Math.round(w[1]/mx*100)}%"></i><span>${w[0].replace(".","")}</span></div>`).join("")}</div>
+  <p class="mute" style="margin:10px 0 0">${nd} jour${nd>1?"s":""} de révision. Le temps n’est compté que quand l’appli est ouverte et que tu l’utilises.</p></div>
+  <h2>Progression</h2>
+  <div class="card"><div class="stats"><div><b>${S.ans}</b><span>réponses données</span></div><div><b>${m}/${Q.length}</b><span>maîtrisées</span></div><div><b>${best!=null?best+"/50":"–"}</b><span>meilleur examen blanc</span></div></div>
+  ${ex.length?`<p class="mute" style="margin:10px 0 0">Examens blancs : ${ex.slice(-8).map(x=>x+"/50").join(", ")}</p>`:""}</div>
+  <h2>Réinitialiser</h2>
+  <div class="card"><p class="mute" style="margin-top:0">Efface la progression, les examens et le temps passé sur ce téléphone.</p><button class="big ghost" onclick="sure(this,reset)" style="margin:0">Remettre à zéro</button></div>`;
+  window.scrollTo(0,0);
+}
 function sure(el,fn){if(el.dataset.s){fn()}else{el.dataset.s=1;const t=el.textContent;el.textContent="Sûr ? Appuie encore";setTimeout(()=>{if(el.isConnected){delete el.dataset.s;el.textContent=t}},3000)}}
 
 // ---------- Mode Jouer (révision espacée simple) ----------
@@ -144,7 +174,7 @@ function showQ(id){
 }
 function answer(k){
   const c=mode.cur;if(c.answered)return;c.answered=true;
-  const q=Q[c.id];const ok=c.order[k]===0;const p=P(c.id);p.n++;
+  const q=Q[c.id];const ok=c.order[k]===0;const p=P(c.id);p.n++;S.ans++;
   if(mode.type==="exam"){
     mode.answers[mode.idx]={id:c.id,ok,chosen:q[3][c.order[k]]};
     if(ok)p.b=Math.min(3,p.b+1);else{p.b=0;p.w++}save();
