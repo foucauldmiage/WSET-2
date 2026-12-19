@@ -75,6 +75,9 @@ h2{font:700 20px Georgia,serif;margin:22px 0 8px}
 .rt{flex:1}.rt b{display:block;font-size:16px}.rt .mute{font-size:13px}
 .big{text-align:left}
 .next .big{text-align:center}
+.big:disabled{opacity:.55}
+.sc{flex:none;text-align:right;font:700 20px Georgia,serif;min-width:52px}.sc small{font-size:13px}.sc span{display:block;font:12px -apple-system,sans-serif;color:var(--mute)}
+.weak{font-style:normal;font-size:12px;font-weight:600;color:#fff;background:var(--wine);padding:2px 7px;border-radius:9px;vertical-align:2px}
 
 </style>
 </head>
@@ -447,14 +450,20 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const mastered=ids=>ids.filter(i=>S.p[i]&&S.p[i].b>=2).length;
 const ALL=Q.map((_,i)=>i);
 const byRA=r=>ALL.filter(i=>Q[i][0]===r);
+// Erreur à revoir : ratée au moins une fois et pas encore maîtrisée (2 bonnes réponses de suite)
+const isErr=i=>S.p[i]&&S.p[i].w>0&&S.p[i].b<2;
+// Score d'un chapitre : % de bonnes réponses sur toutes les réponses données
+const score=ids=>{let n=0,w=0;ids.forEach(i=>{const p=S.p[i];if(p){n+=p.n;w+=p.w}});return n?{pc:Math.round((n-w)/n*100),n}:null};
 
 let mode=null; // {type:'play'|'exam'|'errors', pool, list, idx, streak, answers, end}
 
 function home(){
   mode=null;clearInterval(window._t);
-  const m=mastered(ALL), errs=ALL.filter(i=>S.p[i]&&S.p[i].b===0&&S.p[i].w>0).length, pc=Math.round(m/Q.length*100);
+  const m=mastered(ALL), errs=ALL.filter(isErr).length, pc=Math.round(m/Q.length*100);
   const last=S.exams.slice(-1)[0];
-  const rows=Object.keys(RA).map(r=>{const ids=byRA(r),k=mastered(ids);return `<button class="row" onclick="play('${r}')"><span class="rn">${r.replace("RA","")}</span><span class="rt"><b>${RA[r][1]}</b><span class="mute">${RA[r][2]} questions à l’examen · ${k}/${ids.length} maîtrisées</span><span class="bar thin"><i style="width:${k/ids.length*100}%"></i></span></span></button>`}).join("");
+  const sc={};Object.keys(RA).forEach(r=>sc[r]=score(byRA(r)));
+  const tried=Object.keys(RA).filter(r=>sc[r]&&sc[r].n>=5),weak=tried.length>1?tried.reduce((a,b)=>sc[a].pc<=sc[b].pc?a:b):null;
+  const rows=Object.keys(RA).map(r=>{const ids=byRA(r),k=mastered(ids),x=sc[r];return `<button class="row" onclick="play('${r}')"><span class="rn">${r.replace("RA","")}</span><span class="rt"><b>${RA[r][1]}${r===weak?' <em class="weak">À travailler</em>':""}</b><span class="mute">${RA[r][2]} q. à l’examen · ${k}/${ids.length} maîtrisées</span><span class="bar thin"><i style="width:${k/ids.length*100}%"></i></span></span><span class="sc">${x?x.pc+"<small>%</small>":"–"}<span>score</span></span></button>`}).join("");
   app.innerHTML=`
   <section class="hero">
     <div class="eyebrow">Niveau 2 en vins</div>
@@ -464,8 +473,8 @@ function home(){
   </section>
   <button class="big" onclick="play()">Réviser<small>Questions à la suite, sans fin</small></button>
   <button class="big alt" onclick="exam()">Examen blanc<small>50 questions en 60 minutes, comme le jour J</small></button>
-  ${errs?`<button class="big ghost" onclick="play('ERR')">Revoir mes erreurs<small>${errs} question${errs>1?"s":""} à retravailler</small></button>`:""}
-  <h2>Par thème</h2>
+  <button class="big ghost" ${errs?`onclick="play('ERR')"`:"disabled"}>Mes erreurs<small>${errs?`${errs} question${errs>1?"s":""} ratée${errs>1?"s":""}, reposée${errs>1?"s":""} jusqu’à ce que tu les réussisses 2 fois de suite`:"Aucune erreur à revoir pour l’instant"}</small></button>
+  <h2>Score par chapitre</h2>
   <div class="rows">${rows}</div>
   <button class="big ghost" style="margin-top:18px" onclick="settings()">Paramètres et statistiques<small>Temps passé : ${fmt(S.days[today()]||0)} aujourd’hui</small></button>
   <p class="mute center" style="margin-top:14px">Fonctionne sans connexion. Ta progression reste sur ce téléphone.</p>`;
@@ -501,17 +510,17 @@ function pick(pool,lastId){
 }
 function play(r){
   let pool=ALL,label="Tout le programme";
-  if(r==="ERR"){pool=ALL.filter(i=>S.p[i]&&S.p[i].b===0&&S.p[i].w>0);label="Mes erreurs"}
+  if(r==="ERR"){pool=ALL.filter(isErr);label="Mes erreurs"}
   else if(r){pool=byRA(r);label=RA[r][1]}
   if(!pool.length){home();return}
   mode={type:"play",pool,label,streak:0,done:0,good:0,last:-1,errMode:r==="ERR"};
   nextPlay();
 }
 function nextPlay(){
-  if(mode.errMode){mode.pool=mode.pool.filter(i=>S.p[i].b===0);if(!mode.pool.length){alertDone();return}}
+  if(mode.errMode){mode.pool=mode.pool.filter(isErr);if(!mode.pool.length){alertDone();return}}
   const id=pick(mode.pool,mode.last);mode.last=id;showQ(id);
 }
-function alertDone(){app.innerHTML=`<div class="card center"><p class="q">Plus aucune erreur à revoir. Bravo !</p></div><button class="big" onclick="home()">Accueil</button>`}
+function alertDone(){app.innerHTML=`<div class="card center"><p class="q">Toutes tes erreurs sont acquises. Bravo !</p></div><button class="big" onclick="home()">Accueil</button>`}
 
 function showQ(id){
   const q=Q[id];const order=shuffle([0,1,2,3]);mode.cur={id,order,answered:false};
