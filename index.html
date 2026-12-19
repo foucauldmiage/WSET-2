@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#5b1a2e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="WSET 2">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>WSET 2 QCM</title>
+<meta name="claude:search" content="Application de révision en QCM pour l’examen WSET niveau 2 en vins, en français. On répond à des questions à choix multiple avec explication et astuce mnémotechnique, en mode révision sans fin ou en examen blanc chronométré de 50 questions. Interface mobile sobre couleur bordeaux, progression gardée sur l’appareil.">
+<style>
+:root{--bg:#faf6f2;--card:#fff;--ink:#2a1a1f;--mute:#7a6a70;--wine:#7b1e3a;--wine2:#5b1a2e;--ok:#1f8a4c;--okbg:#e3f5ea;--ko:#c0392b;--kobg:#fde8e6;--line:#eadfd8}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1214;--card:#261a1e;--ink:#f3e9ec;--mute:#b5a2a8;--wine:#d4567a;--wine2:#3a1520;--okbg:#173a26;--kobg:#45201c;--line:#3a2a30}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+header h1{font-size:20px;margin:0}
+.pill{font-size:14px;color:var(--mute)}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.big{display:block;width:100%;padding:20px;border-radius:18px;font-size:20px;font-weight:700;margin:10px 0;color:#fff;background:var(--wine)}
+.big small{display:block;font-weight:400;font-size:14px;opacity:.85;margin-top:2px}
+.big.alt{background:var(--wine2)}
+.big.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:10px 0}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:left;font-size:15px}
+.chip b{display:block}
+.chip span{color:var(--mute);font-size:13px}
+.emoji{font-size:54px;text-align:center;line-height:1;margin:6px 0 10px}
+.q{font-size:20px;font-weight:650;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;padding:15px 16px;margin:9px 0;border-radius:14px;background:var(--card);border:2px solid var(--line);font-size:17px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.ko{background:var(--kobg);border-color:var(--ko)}
+.opt.sel{border-color:var(--wine)}
+.fb{border-radius:14px;padding:14px;margin-top:12px;font-size:16px}
+.fb.ok{background:var(--okbg)} .fb.ko{background:var(--kobg)}
+.tip{margin-top:10px;padding:12px;border-radius:12px;background:rgba(255,200,0,.15);border:1px dashed #d9a400;font-size:16px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute);margin-bottom:8px}
+.top button{background:none;color:var(--mute);font-size:15px;padding:6px 0}
+.next{position:sticky;bottom:10px}
+.score{font-size:48px;font-weight:800;text-align:center;margin:6px 0}
+.center{text-align:center}
+.mute{color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;background:var(--line);color:var(--mute)}
+.rev{border-top:1px solid var(--line);padding:12px 0}
+.rev:first-child{border-top:0}
+a{color:var(--wine)}
+.hero{background:var(--wine2);color:#fff;border-radius:22px;padding:22px 20px 20px;margin:4px 0 14px}
+.eyebrow{font-size:14px;opacity:.75}
+.hero h1{font:700 34px/1.05 Georgia,"Times New Roman",serif;margin:4px 0 18px}
+.prog{display:flex;gap:14px;align-items:center;font-size:15px;margin-bottom:12px}
+.prog span{opacity:.8;font-size:14px}
+.big-n{font:700 46px/1 Georgia,serif}.big-n small{font-size:22px}
+.bar.light{background:rgba(255,255,255,.2)}.bar.light i{background:#f4c9d4}
+.bar.thin{height:5px;display:block;margin-top:8px}
+h2{font:700 20px Georgia,serif;margin:22px 0 8px}
+.rows{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.row{display:flex;gap:14px;width:100%;text-align:left;padding:14px 16px;background:none;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.rn{flex:none;width:34px;height:34px;border-radius:50%;background:var(--bg);color:var(--wine);font:700 17px Georgia,serif;display:grid;place-items:center}
+.rt{flex:1}.rt b{display:block;font-size:16px}.rt .mute{font-size:13px}
+.big{text-align:left}
+.next .big{text-align:center}
+
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+// Format : [RA, emoji, question, [BONNE, faux, faux, faux], explication, astuce mnémo (optionnelle)]
+const Q1 = [
+// ===================== RA1 : VIGNE, CLIMAT, ÉTIQUETTES =====================
+["RA1","🍇","Quelle partie du raisin apporte l’essentiel de la couleur et des tanins d’un vin rouge ?",["La peau","La pulpe","Les pépins","Le jus"],"La pulpe des raisins noirs est presque toujours incolore : couleur et tanins viennent de la peau.","PEAU = Pigments Et Astringence (tanins)."],
+["RA1","🍇","Où se trouvent principalement le sucre, l’eau et l’acidité dans le raisin ?",["Dans la pulpe","Dans la peau","Dans les pépins","Dans la rafle"],"La pulpe contient l’eau, les sucres et les acides. La peau apporte couleur, tanins et arômes.",""],
+["RA1","🌰","Pourquoi évite-t-on d’écraser les pépins lors du pressurage ?",["Ils libèrent des tanins amers","Ils contiennent trop de sucre","Ils donnent une couleur brune","Ils bloquent la fermentation"],"Les pépins renferment des tanins durs et amers et des huiles.",""],
+["RA1","🌿","Que peut apporter la rafle si on la garde à la fermentation ?",["Des tanins et des notes végétales","Du sucre","De l’acidité malique","De la couleur"],"La rafle (la tige de la grappe) contient des tanins ; on la retire souvent (éraflage).",""],
+["RA1","☀️","Laquelle de ces choses N’EST PAS un besoin de la vigne ?",["Un sol très riche en engrais","La lumière du soleil","L’eau","Le dioxyde de carbone (CO₂)"],"La vigne a besoin de chaleur, de lumière, d’eau, de CO₂ et de nutriments.","« CLE-CN » : Chaleur, Lumière, Eau, CO₂, Nutriments."],
+["RA1","🌡️","En dessous de quelle température moyenne la vigne ne pousse quasiment plus ?",["Environ 10 °C","Environ 0 °C","Environ 20 °C","Environ 5 °C"],"La croissance de la vigne démarre vers 10 °C.","10 °C = 10 doigts pour démarrer."],
+["RA1","🎨","Comment s’appelle le moment où les raisins changent de couleur ?",["La véraison","La floraison","Le débourrement","La vendange"],"À la véraison, les raisins noirs se colorent et commencent à accumuler du sucre.","VÉRaison = le raisin VIRE de couleur."],
+["RA1","📈","Pendant la maturation du raisin, que se passe-t-il ?",["Le sucre augmente et l’acidité baisse","Le sucre baisse et l’acidité augmente","Le sucre et l’acidité augmentent","Les tanins deviennent plus verts et plus durs"],"En mûrissant, le raisin gagne du sucre, perd de l’acidité, gagne en couleur et ses tanins mûrissent.","Sucre ⬆️, acide ⬇️ : une balance."],
+["RA1","🍏","Un raisin peu mûr donne plutôt des arômes de…",["Fruits verts et notes herbacées","Fruits secs et confits","Fruits tropicaux","Fruits noirs cuits"],"Peu mûr : vert, herbacé. Très mûr : fruits tropicaux, fruits noirs, confiture.",""],
+["RA1","❄️","Un vin issu d’un climat frais aura en général…",["Une acidité élevée et un corps plus léger","Une acidité faible et un alcool élevé","Des fruits tropicaux et beaucoup de corps","Des tanins très mûrs et très présents"],"Climat frais : acidité haute, alcool et corps plus faibles, fruits verts ou agrumes.","FRAIS = Fruité vert, Rafraîchissant (acide), Allégé."],
+["RA1","🔥","Un vin issu d’un climat chaud aura en général…",["Plus d’alcool, plus de corps et moins d’acidité","Plus d’acidité et moins d’alcool","Des arômes de pomme verte","Un corps très léger"],"Climat chaud : plus de sucre donc plus d’alcool et de corps, acidité plus basse, fruits mûrs ou tropicaux.",""],
+["RA1","🗺️","Qu’est-ce qui caractérise un climat continental ?",["Un grand écart de température entre l’été et l’hiver","Des températures douces toute l’année","Une forte influence de l’océan","Des pluies fréquentes en été"],"Continental : étés courts et chauds, hivers froids, gel de printemps fréquent. Maritime : faible écart, températures douces.","CONTINENTal = CONTrastes."],
+["RA1","🌊","Quel effet a un océan ou un grand lac sur le climat d’un vignoble ?",["Il atténue les écarts de température","Il augmente les écarts de température","Il rend le climat plus continental","Il raccourcit la saison de croissance"],"Les grandes masses d’eau réchauffent en hiver et rafraîchissent en été : c’est le climat maritime.",""],
+["RA1","⛰️","Quel est l’effet de l’altitude sur un vignoble ?",["Il fait plus frais en altitude","Il fait plus chaud en altitude","Elle augmente les pluies de grêle uniquement","Elle n’a pas d’effet sur la température"],"Plus on monte, plus il fait frais : cela permet de faire des vins frais dans des pays chauds (Mendoza).","Montagne = frigo naturel."],
+["RA1","🌫️","Quel est l’effet du brouillard venant du Pacifique en Californie (Carneros, Sonoma) ?",["Il rafraîchit les vignobles","Il réchauffe les vignobles","Il provoque la pourriture noble à chaque fois","Il augmente l’alcool des vins"],"Le brouillard et le courant froid de Californie rafraîchissent : idéal pour le pinot noir et le chardonnay.",""],
+["RA1","🧊","Quel courant océanique froid rafraîchit les vignobles chiliens ?",["Le courant de Humboldt","Le Gulf Stream","Le courant de Benguela","Le courant de Californie"],"Humboldt = Chili (Casablanca). Benguela = Afrique du Sud. Gulf Stream = réchauffe l’Europe de l’Ouest.","HUMboldt : le Chili fait « HUM » de froid. BENguela : Afrique du Sud (BEN = Bonne Espérance)."],
+["RA1","🧊","Quel courant océanique froid rafraîchit les vignobles d’Afrique du Sud ?",["Le courant de Benguela","Le courant de Humboldt","Le Gulf Stream","Le courant de Californie"],"Le Benguela remonte de l’Antarctique le long de la côte ouest de l’Afrique du Sud.",""],
+["RA1","🌍","Quel courant chaud adoucit le climat de l’Europe de l’Ouest ?",["Le Gulf Stream","Le courant de Humboldt","Le courant de Benguela","Le courant de Californie"],"Le Gulf Stream explique qu’on puisse faire du vin assez au nord (Bordeaux, Loire).",""],
+["RA1","📐","Quel est l’intérêt d’une pente orientée vers l’équateur ?",["Les vignes reçoivent plus de soleil","Les vignes sont protégées du soleil","Elle évite toute maladie","Elle augmente les rendements"],"Une pente tournée vers le soleil (sud dans l’hémisphère nord) chauffe plus : utile en climat frais (Mosel).",""],
+["RA1","🧊","Quel risque menace surtout les bourgeons au printemps ?",["Le gel","La pourriture noble","La sécheresse","La véraison"],"Un gel de printemps peut détruire les jeunes bourgeons et la récolte.",""],
+["RA1","🌨️","Quel accident climatique peut abîmer feuilles et raisins en quelques minutes ?",["La grêle","Le brouillard","La rosée","Le vent tiède"],"La grêle détruit feuilles, raisins et sarments.",""],
+["RA1","🍄","Quel champignon peut gâter les raisins par temps humide ?",["La pourriture grise (botrytis)","La levure","La flor","La bactérie lactique"],"Le botrytis est néfaste sous forme de pourriture grise, mais peut devenir pourriture noble dans de bonnes conditions.",""],
+["RA1","💧","Que peut faire un vigneron en cas de manque d’eau, là où c’est autorisé ?",["Irriguer","Vendanger plus tard","Éclaircir les feuilles","Planter plus serré"],"L’irrigation est très utilisée dans le Nouveau Monde (Australie, Mendoza, Chili).",""],
+["RA1","⚖️","Quel est l’effet de rendements très élevés ?",["Des vins plus dilués, moins concentrés","Des vins plus concentrés","Des vins plus tanniques","Des vins plus alcoolisés"],"Trop de grappes : la vigne n’arrive pas à toutes les mûrir, les arômes se diluent.",""],
+["RA1","✋","Quel est un avantage de la vendange manuelle ?",["On peut trier et sélectionner les raisins","Elle est plus rapide","Elle est moins chère","Elle permet de vendanger de nuit plus facilement"],"À la main, on garde des grappes entières et on peut trier : indispensable en Champagne et pour la pourriture noble.",""],
+["RA1","🚜","Quel est un avantage de la vendange mécanique ?",["Elle est rapide et moins chère","Elle garde les grappes entières","Elle permet de trier baie par baie","Elle est obligatoire en Champagne"],"La machine est rapide, économique et peut travailler la nuit au frais. Mais elle ne trie pas.",""],
+["RA1","👴","Que signifie la mention « vieilles vignes » sur une étiquette ?",["Il n’existe pas de définition légale","Les vignes ont plus de 50 ans par la loi","Les vignes ont plus de 100 ans","Le vin a vieilli 10 ans"],"Vieilles vignes = rendements plus faibles et vins souvent plus concentrés, mais aucune règle légale.",""],
+["RA1","📜","Par rapport à une IGP, une AOP (appellation d’origine protégée) a…",["Des règles plus strictes et une zone plus petite","Des règles plus souples","Aucune règle de cépage","Une zone toujours plus grande"],"AOP : zone délimitée plus petite, cépages, rendements et méthodes imposés. IGP : plus de liberté.","AOP = « Appellation Ordonnée et Précise »."],
+["RA1","🇫🇷","Quelle mention française correspond à une IGP ?",["Vin de Pays / IGP","AOC","Grand Cru","Vin de France"],"En France : AOC/AOP (haut), IGP (Vin de Pays), puis Vin de France (sans indication géographique).",""],
+["RA1","🇮🇹","En Italie, quelle catégorie est au sommet de la hiérarchie ?",["DOCG","DOC","IGT","Vino"],"Italie : DOCG > DOC (= AOP) > IGT (= IGP).","DOCG : le G comme « Garantita », la Garantie en plus."],
+["RA1","🇪🇸","En Espagne, quelle catégorie est au sommet (comme Rioja ou Priorat) ?",["DOCa / DOQ","DO","Vino de la Tierra","Vino"],"Espagne : DOCa (Rioja, Priorat, appelé DOQ en catalan) > DO > Vino de la Tierra (= IGP).",""],
+["RA1","🇩🇪","En Allemagne, quelle catégorie AOP utilise des niveaux de sucre à la récolte (Kabinett, Spätlese…) ?",["Prädikatswein","Qualitätswein","Landwein","Deutscher Wein"],"Prädikatswein : la catégorie la plus haute, classée selon le sucre du raisin à la récolte.",""],
+["RA1","🇺🇸","Que garantit une AVA aux États-Unis (ex. Napa Valley) ?",["Seulement l’origine géographique des raisins","Les cépages autorisés","Les rendements maximum","Un vieillissement minimum"],"Dans le Nouveau Monde, les IG (AVA, GI australienne) délimitent une zone, sans imposer cépages ni rendements.",""],
+["RA1","🌎","Comment est souvent étiqueté un vin du Nouveau Monde ?",["Avec le nom du cépage","Uniquement avec le nom du château","Uniquement avec le nom du village","Sans aucune indication"],"Les vins du Nouveau Monde mettent en avant le cépage (Chardonnay, Shiraz…). L’Europe met en avant l’appellation.",""],
+
+// ===================== RA2 : VINIFICATION =====================
+["RA2","🧫","Que produit la fermentation alcoolique ?",["De l’alcool et du CO₂","Du sucre et de l’oxygène","De l’acide malique","Des tanins"],"Levures + sucre → alcool + dioxyde de carbone (+ chaleur + arômes).","LEVURE mange SUCRE, rote du CO₂ et laisse de l’ALCOOL."],
+["RA2","🦠","Quels organismes réalisent la fermentation alcoolique ?",["Les levures","Les bactéries lactiques","Les champignons botrytis","La flor uniquement"],"Ce sont les levures (naturelles ou sélectionnées).",""],
+["RA2","🛑","Quand la fermentation alcoolique s’arrête-t-elle naturellement ?",["Quand il n’y a plus de sucre ou que l’alcool tue les levures","Quand la malolactique commence","Quand le vin est mis en fût","Dès que le chapeau de peaux se forme"],"Elle s’arrête quand tout le sucre est consommé (vin sec) ou vers 15-16 % d’alcool. On peut aussi l’arrêter volontairement.",""],
+["RA2","🌡️","À quelle température fermente-t-on en général un vin blanc ?",["Fraîche, environ 12-22 °C","Environ 30-35 °C","Environ 0-5 °C","Plus de 40 °C"],"Une fermentation fraîche préserve les arômes fruités délicats des blancs et rosés.","Blanc = au frais, comme le frigo."],
+["RA2","🌡️","À quelle température fermente-t-on en général un vin rouge ?",["Plus chaude, environ 20-32 °C","Environ 5 °C","Environ 12 °C","Plus de 45 °C"],"La chaleur aide à extraire couleur et tanins des peaux.",""],
+["RA2","🍷","Dans la vinification en rouge, quand a lieu le pressurage ?",["Après la fermentation","Avant la fermentation","Pendant la vendange","On ne presse jamais un rouge"],"Rouge : fermentation avec les peaux PUIS pressurage. Blanc : pressurage PUIS fermentation.","ROUGE : on Rentre les peaux d’abord. BLANC : on Balance les peaux d’abord."],
+["RA2","🥂","Dans la vinification en blanc, quand a lieu le pressurage ?",["Avant la fermentation","Après la fermentation","Au milieu de la fermentation","Après la malolactique"],"Pour un blanc on presse tout de suite, et seul le jus fermente.",""],
+["RA2","🎩","Comment gère-t-on le « chapeau » de peaux pendant la fermentation d’un rouge ?",["Par remontage ou pigeage","Par filtration","Par dégorgement","Par remuage"],"Le CO₂ pousse les peaux en surface. On les mouille (remontage) ou on les enfonce (pigeage) pour extraire couleur et tanins.",""],
+["RA2","🍷","Qu’est-ce que le vin de presse, comparé au vin de goutte ?",["Il est plus foncé et plus tannique","Il est plus clair et plus léger","Il est plus sucré","Il est plus acide et sans tanins"],"Le vin de goutte s’écoule seul. Le vin de presse, obtenu en pressant le marc, est plus coloré et tannique.",""],
+["RA2","🌸","Comment fait-on le plus souvent un vin rosé ?",["Avec une courte macération des raisins noirs (quelques heures à 2-3 jours)","Par une longue macération de plusieurs semaines","Avec des raisins blancs uniquement","Par un élevage oxydatif en fût"],"Rosé : raisins noirs, macération courte, puis on presse et on fermente au frais comme un blanc.",""],
+["RA2","🍌","La macération carbonique donne des vins aux arômes de…",["Fruits rouges, banane, bonbon","Cuir et tabac","Pétrole et miel","Noix et caramel"],"Raisins entiers sous CO₂ : fermentation dans la baie, vins fruités, peu tanniques. Typique du Beaujolais.","CARBOnique = BONbon CARambar 🍬."],
+["RA2","🍇","Avec quoi travaille-t-on en macération carbonique ?",["Des grappes entières non foulées","Du jus sans les peaux","Des raisins séchés","Des raisins congelés"],"Les grappes entières sont placées dans une cuve remplie de CO₂.",""],
+["RA2","🧈","Que fait la fermentation malolactique ?",["Elle transforme l’acide malique en acide lactique plus doux","Elle transforme le sucre en alcool","Elle ajoute des tanins","Elle rend le vin pétillant"],"Bactéries lactiques : acide malique (pomme verte) → lactique (lait). Le vin devient plus souple et peut sentir le beurre.","MALO → LACTIQUE : de la pomme MALade au LAIT 🥛 et au beurre 🧈."],
+["RA2","🧈","Quel arôme peut apparaître après la fermentation malolactique ?",["Le beurre","Le poivron vert","Le pétrole","La rose"],"Le beurre (et la crème, le fromage frais) vient de la malolactique, typique de certains chardonnays.",""],
+["RA2","🚫","Pour quel cépage évite-t-on en général la fermentation malolactique ?",["Le riesling","Le chardonnay","Le merlot","Le pinot noir"],"On veut garder l’acidité vive et le fruit pur du riesling et du sauvignon blanc.",""],
+["RA2","🪵","Quels arômes apporte un fût de chêne neuf ?",["Vanille, toast, fumé, noix de coco, clou de girofle","Pomme verte et citron","Poivron vert et herbe","Fraise et banane"],"Le chêne neuf donne vanille, toast, fumé, épices. Plus le fût est petit et neuf, plus l’effet est fort.","CHÊNE = « Vanille Toastée Coco Clou »."],
+["RA2","🪵","Quel fût apporte le plus d’arômes boisés ?",["Un petit fût neuf","Un grand fût ancien","Une cuve inox","Une cuve béton"],"Neuf + petit = beaucoup de contact bois/vin = plus d’arômes de chêne.",""],
+["RA2","🪵","Quelle est une alternative bon marché aux fûts ?",["Les copeaux ou douelles de chêne","Les cuves inox seules","Le béton","Le verre"],"Copeaux ou douelles dans une cuve inox donnent un goût boisé à moindre coût (mais pas d’oxygénation lente).",""],
+["RA2","🛢️","Pourquoi utilise-t-on des cuves inox ?",["Pour préserver les arômes de fruit frais","Pour donner des arômes de vanille","Pour oxyder le vin","Pour ajouter des tanins"],"L’inox est neutre et hermétique : idéal pour les blancs aromatiques (sauvignon, riesling).",""],
+["RA2","🥖","Que sont les lies ?",["Les levures mortes après la fermentation","Les pépins du raisin","Les morceaux de bouchon","Le sucre résiduel"],"L’élevage sur lies (et le bâtonnage) donne des arômes de pain, biscuit et une texture plus ronde.","LIES = Levures Inactives En Suspension."],
+["RA2","🥄","Qu’est-ce que le bâtonnage ?",["Remuer les lies dans le vin","Enfoncer le chapeau de peaux","Retirer le dépôt d’un effervescent","Ajouter de l’alcool"],"Le bâtonnage remet les lies en suspension pour plus de texture et d’arômes briochés.",""],
+["RA2","🤝","Pourquoi assemble-t-on plusieurs vins ou cépages ?",["Pour l’équilibre et un style régulier","Pour augmenter l’alcool obligatoirement","Pour retirer les tanins","Pour faire un vin effervescent"],"L’assemblage corrige les défauts, équilibre le vin et garde un style constant d’une année à l’autre.",""],
+["RA2","🍄","Quels arômes un vin rouge développe-t-il en vieillissant en bouteille ?",["Sous-bois, champignon, cuir","Fruits rouges frais et banane","Vanille et toast","Pomme verte et citron"],"Avec l’âge apparaissent les arômes tertiaires : sous-bois, champignon, cuir, gibier ; le fruit devient séché.",""],
+["RA2","🍯","Quels arômes un vin blanc développe-t-il en vieillissant ?",["Miel, noix, fruits secs","Fraise et framboise","Banane et bonbon","Poivron vert"],"Blanc âgé : miel, noix, fruits secs ; pour le riesling, pétrole et toast.",""],
+["RA2","🟤","Que devient la couleur d’un vin rouge avec l’âge ?",["Elle pâlit vers le grenat puis le tuilé","Elle devient plus violette","Elle devient plus intense","Elle devient rosée"],"Rouge : violet (jeune) → rubis → grenat → tuilé/brun. Blanc : citron → doré → ambré.","Le rouge vieillit comme les feuilles : il brunit 🍂."],
+["RA2","🍬","Laquelle de ces méthodes NE sert PAS à faire un vin doux ?",["La fermentation malolactique","Arrêter la fermentation avant la fin","Utiliser des raisins séchés","Utiliser des raisins atteints de pourriture noble"],"Vin doux : arrêter la fermentation, ajouter un composant sucré, ou concentrer le sucre (pourriture noble, raisins séchés, raisins gelés).",""],
+["RA2","🍯","Quelles conditions favorisent la pourriture noble ?",["Matinées humides et brumeuses, après-midis secs et ensoleillés","Pluie continue","Gel intense","Sécheresse totale"],"Brume le matin + soleil l’après-midi : le botrytis concentre sucre et acidité sans pourrir le raisin (Sauternes, Tokaj).","Brume ☁️ le matin, soleil ☀️ l’après-midi = miel 🍯."],
+["RA2","🍑","Quels arômes donne la pourriture noble ?",["Miel, abricot, marmelade","Poivre et réglisse","Fraise et banane","Herbe coupée"],"Botrytis : miel, abricot sec, orange confite (marmelade).",""],
+["RA2","☀️","Comment concentre-t-on le sucre en séchant les raisins ?",["En les laissant sécher après la récolte (passerillage)","En les congelant","En les foulant","En les mettant en fût"],"Le passerillage : raisins séchés sur claies, l’eau s’évapore. Ex. Recioto, Amarone (sec), Recioto di Soave.",""],
+["RA2","🧊","Comment est fait un Eiswein ?",["Avec des raisins gelés sur la vigne","Avec des raisins séchés","Avec de la pourriture noble","En arrêtant la fermentation par le froid"],"On presse les raisins gelés : l’eau reste en glace, seul un jus très sucré et acide coule.",""],
+["RA2","💨","Pourquoi protège-t-on souvent les vins fruités de l’oxygène ?",["Pour préserver leurs arômes de fruit frais","Pour les faire vieillir plus vite","Pour augmenter l’alcool","Pour les rendre tanniques"],"L’oxygène fait perdre le fruit frais. On utilise inox, gaz inerte, températures fraîches.",""],
+["RA2","⏳","La plupart des vins dans le commerce sont faits pour être bus…",["Jeunes","Après 10 ans","Après 20 ans","Seulement après carafage"],"La grande majorité des vins sont à boire jeunes ; peu de vins gagnent à vieillir.",""],
+];
+const Q2 = [
+// ===================== RA3 : CHARDONNAY =====================
+["RA3","🍋","Un chardonnay de climat frais sent plutôt…",["La pomme verte et le citron","L’ananas et la banane","Le cassis et la menthe","Le litchi et la rose"],"Chardonnay : frais = pomme verte, citron ; modéré = pêche, melon ; chaud = fruits tropicaux.","Chardonnay = caméléon 🦎 : il prend la couleur de son climat."],
+["RA3","🍍","Un chardonnay de climat chaud sent plutôt…",["L’ananas, la banane, la mangue","La pomme verte","Le poivron vert","Le pétrole"],"Plus il fait chaud, plus le chardonnay devient tropical.",""],
+["RA3","🦎","Pourquoi dit-on que le chardonnay est un cépage « neutre » ?",["Il reflète surtout le climat et la vinification","Il est très aromatique et floral","Il ne se vinifie qu’en inox","Il est toujours sucré"],"Arômes modérés : il prend bien le chêne, la malolactique et les lies, et montre son climat.",""],
+["RA3","🐚","Quel vin est un chardonnay de climat frais, souvent non boisé, à l’acidité élevée ?",["Chablis","Meursault","Pouilly-Fumé","Sancerre"],"Chablis, au nord de la Bourgogne : climat frais, pomme verte, citron, notes minérales.","CHABLIS = CHABLIS-tal (cristal) : pur et vif 💎."],
+["RA3","🥐","Quels vins de la Côte de Beaune sont de grands chardonnays souvent boisés ?",["Meursault et Puligny-Montrachet","Sancerre et Vouvray","Pommard et Beaune","Fleurie et Mâcon"],"Meursault et Puligny-Montrachet : chardonnays de climat modéré, souvent avec malolactique, lies et chêne.","MEURSAULT = beurre salé 🧈 ; PULIGNY = POLI, élégant."],
+["RA3","☀️","Le Mâconnais (Mâcon, Pouilly-Fuissé) produit des chardonnays…",["Plus mûrs que Chablis, au sud de la Bourgogne","Plus acides que Chablis","Effervescents uniquement","À base de sauvignon"],"Mâcon est plus au sud, donc plus chaud : fruits mûrs (pêche, melon). Pouilly-Fuissé est son appellation phare.",""],
+["RA3","⚠️","Quel est le cépage de Pouilly-Fuissé ?",["Chardonnay","Sauvignon blanc","Chenin blanc","Viognier"],"Piège classique : Pouilly-FUISSÉ (Mâconnais) = chardonnay ; Pouilly-FUMÉ (Loire) = sauvignon blanc.","FUMÉ = Sauvignon (ça « fume » la pierre à fusil) ; FUISSÉ = Chardonnay (un « S » comme Saône)."],
+["RA3","🇦🇺","Quelles régions australiennes produisent des chardonnays de climat frais ?",["Adelaide Hills et Yarra Valley","Barossa Valley et Hunter Valley","Clare Valley et Eden Valley","Coonawarra et McLaren Vale"],"Adelaide Hills (altitude) et Yarra Valley sont fraîches. Margaret River fait aussi d’excellents chardonnays.",""],
+["RA3","🇨🇱","Quelle région chilienne fraîche, rafraîchie par le Pacifique, est réputée pour le chardonnay et le sauvignon blanc ?",["Casablanca","Maipo","Colchagua","Mendoza"],"Casablanca est près de la côte et rafraîchie par le courant de Humboldt et les brumes.",""],
+["RA3","🌁","Quelle région californienne fraîche est réputée pour chardonnay et pinot noir grâce au brouillard ?",["Los Carneros","Napa Valley (Calistoga)","Lodi","Mendoza"],"Los Carneros, à cheval entre Napa et Sonoma, est rafraîchie par la baie de San Pablo et ses brouillards.",""],
+["RA3","🇿🇦","Quelle région sud-africaine fraîche produit chardonnay et pinot noir ?",["Walker Bay","Stellenbosch","Constantia","Mendoza"],"Walker Bay, en bord de mer, est rafraîchie par l’océan : chardonnay et pinot noir.",""],
+["RA3","🥂","Le chardonnay est aussi un cépage important pour…",["Les effervescents comme le Champagne","Les vins mutés comme le Porto","Le Xérès","L’Amarone"],"Le chardonnay est l’un des trois grands cépages du Champagne.",""],
+
+// ===================== RA3 : PINOT NOIR =====================
+["RA3","🍓","Quels arômes typiques a un jeune pinot noir ?",["Fraise, framboise, cerise rouge","Cassis, menthe, poivron","Poivre noir, réglisse","Litchi, rose"],"Pinot noir : fruits rouges, avec l’âge sous-bois, champignon, gibier.","PINOT = Petits fruits rouges : framboise, fraise 🍓."],
+["RA3","🎻","Comment est en général la couleur et les tanins d’un pinot noir ?",["Couleur claire, tanins faibles à moyens","Couleur très foncée, tanins très élevés","Couleur noire, tanins élevés","Couleur ambrée"],"Sa peau est fine : couleur claire, tanins légers, acidité élevée.","Pinot noir = la ballerine 🩰 : fin et léger."],
+["RA3","🌡️","Dans quel climat le pinot noir se plaît-il ?",["Frais à modéré","Très chaud","Désertique","Tropical"],"Trop chaud, il perd son fruit délicat et donne des arômes de confiture.",""],
+["RA3","🍄","Quels arômes développe un pinot noir vieilli ?",["Champignon, sous-bois, gibier","Banane et bonbon","Vanille et noix de coco uniquement","Pomme verte"],"Les grands bourgognes évoluent vers des notes terreuses et animales.",""],
+["RA3","🏰","Quels villages de la Côte de Nuits produisent du pinot noir ?",["Gevrey-Chambertin et Nuits-Saint-Georges","Meursault et Puligny-Montrachet","Sancerre et Pouilly-Fumé","Pauillac et Margaux"],"Côte de Nuits (nord de la Côte d’Or) : grands rouges. Gevrey-Chambertin, Nuits-Saint-Georges.","Côte de NUITS = rouges sombres comme la nuit 🌙."],
+["RA3","🏰","Quels villages de la Côte de Beaune sont réputés pour le pinot noir ?",["Beaune et Pommard","Gevrey-Chambertin et Chablis","Fleurie et Mâcon","Vouvray et Condrieu"],"La Côte de Beaune fait des blancs célèbres (Meursault) mais aussi des rouges : Beaune, Pommard.","BEAUNE et POMMARD : le cœur de la Côte de BEAUNE 💪."],
+["RA3","🪜","En Bourgogne, quel est l’ordre des appellations, de la plus simple à la plus prestigieuse ?",["Régionale < Village < Premier Cru < Grand Cru","Grand Cru < Premier Cru < Village < Régionale","Village < Régionale < Grand Cru < Premier Cru","Premier Cru < Grand Cru < Village < Régionale"],"En Bourgogne, le Grand Cru est au-dessus du Premier Cru (contrairement à l’intuition !).","Bourgogne : le GRAND bat le PREMIER 🥇 (le grand frère gagne)."],
+["RA3","🍷","Quelle est la catégorie la plus haute des vins de Bourgogne ?",["Grand Cru","Premier Cru","Village","Bourgogne Supérieur"],"Grand Cru : environ 1 % de la production, les meilleurs climats.",""],
+["RA3","🇳🇿","Quelle région néo-zélandaise, la plus au sud, est réputée pour son pinot noir ?",["Central Otago","Marlborough","Hawke’s Bay","Gisborne"],"Central Otago : climat plus continental, pinots noirs mûrs aux fruits rouges intenses. Aussi Martinborough et Marlborough.","OTAGO = tout en bas, comme un « O » au sol."],
+["RA3","🇦🇺","Quelles régions australiennes fraîches produisent du pinot noir ?",["Yarra Valley et Mornington Peninsula","Barossa Valley et McLaren Vale","Clare Valley et Hunter Valley","Coonawarra et Riverland"],"Yarra Valley et Mornington Peninsula, près de Melbourne (Victoria), sont fraîches.",""],
+["RA3","🇺🇸","Quel État américain au nord de la Californie est connu pour son pinot noir ?",["L’Oregon","Le Texas","La Floride","Le Nevada"],"L’Oregon est plus frais que la Californie : pinot noir élégant.",""],
+
+// ===================== RA3 : CABERNET SAUVIGNON =====================
+["RA3","🫐","Quels arômes typiques a un cabernet sauvignon ?",["Cassis, cerise noire, menthe","Fraise et framboise","Litchi et rose","Pomme verte et citron"],"Cabernet : cassis, cerise noire, menthe/eucalyptus, parfois poivron vert. Souvent boisé (vanille, cèdre).","CABERNET = CASSIS (deux C) 🫐."],
+["RA3","🛡️","Quelles caractéristiques a le cabernet sauvignon ?",["Couleur foncée, tanins et acidité élevés","Couleur claire, tanins faibles","Faible acidité, faible couleur","Très aromatique et floral"],"Peau épaisse, petits grains : couleur profonde, beaucoup de tanins, acidité élevée, bon potentiel de garde.","Cabernet = le chevalier en armure 🛡️ (peau épaisse)."],
+["RA3","⏰","Pourquoi le cabernet sauvignon a-t-il besoin d’un climat modéré ou chaud ?",["Il mûrit tardivement","Il mûrit très tôt","Il craint le soleil","Il ne supporte pas la sécheresse"],"Débourrement et maturation tardifs : en climat trop frais, il garde des notes de poivron vert et des tanins durs.",""],
+["RA3","🫑","Un cabernet sauvignon pas assez mûr peut sentir…",["Le poivron vert","La banane","Le pétrole","Le miel"],"Les notes herbacées (poivron vert) apparaissent si le raisin manque de maturité.",""],
+["RA3","🪨","Sur quelle rive de Bordeaux le cabernet sauvignon domine-t-il les assemblages ?",["La rive gauche (Médoc, Graves)","La rive droite (Saint-Émilion, Pomerol)","Dans l’Entre-deux-Mers","Nulle part"],"Rive gauche : sols de graviers chauds et drainants, idéaux pour le cabernet. Rive droite : argiles, le merlot domine.","GAUCHE = Graviers = Cabernet ; DROITE = Merlot (« D » comme « Doux »)."],
+["RA3","🏰","Lesquelles de ces appellations sont sur la rive gauche de Bordeaux ?",["Pauillac et Margaux","Saint-Émilion et Pomerol","Fleurie et Morgon","Chablis et Mâcon"],"Haut-Médoc, Pauillac, Margaux, Graves, Pessac-Léognan = rive gauche.",""],
+["RA3","🌿","Quelle région australienne, aux sols de terra rossa, est célèbre pour son cabernet sauvignon mentholé ?",["Coonawarra","Barossa Valley","Hunter Valley","Yarra Valley"],"Coonawarra : terre rouge (terra rossa), cabernets aux notes de cassis et de menthe/eucalyptus.","COONAWARRA = « COOL » + menthe 🌿."],
+["RA3","🇺🇸","Quels districts de Napa Valley sont réputés pour le cabernet sauvignon ?",["Oakville, Rutherford, Calistoga","Los Carneros et Santa Barbara","Willamette et Walla Walla","Mendoza et Salta"],"Napa Valley : cabernets puissants, très mûrs, souvent boisés.",""],
+["RA3","🇨🇱","Quelle vallée chilienne est réputée pour le cabernet sauvignon ?",["Maipo","Casablanca","Rías Baixas","Barossa"],"Maipo (et Colchagua) dans la Valle Central : cabernets mûrs aux notes de cassis et menthe.",""],
+["RA3","🌊","Quelle région d’Australie-Occidentale produit cabernet sauvignon et chardonnay élégants grâce à l’océan ?",["Margaret River","Barossa Valley","Clare Valley","Hunter Valley"],"Margaret River : influence maritime de l’océan Indien, style proche de Bordeaux.",""],
+
+// ===================== RA3 : MERLOT =====================
+["RA3","🟣","Par rapport au cabernet sauvignon, le merlot a…",["Des tanins plus souples et moins d’acidité","Plus de tanins et plus d’acidité","Une couleur plus claire que le pinot noir","Des arômes de pétrole"],"Merlot : corps moyen à plein, tanins moyens et souples, fruits rouges ou noirs (prune, mûre).","MERLOT = MOELLEUX (doux comme un velours)."],
+["RA3","🍑","Quels arômes typiques a un merlot ?",["Prune, mûre, fraise","Litchi et rose","Pomme verte et citron","Pétrole et miel"],"Climat modéré : fraise, prune rouge, notes végétales. Climat chaud : mûre, prune noire, corps plein.",""],
+["RA3","🏰","Quelles appellations de la rive droite de Bordeaux sont dominées par le merlot ?",["Saint-Émilion et Pomerol","Pauillac et Margaux","Pessac-Léognan et Graves","Sauternes et Barsac"],"Rive droite : sols argileux plus frais qui conviennent au merlot, qui mûrit plus tôt.","POMEROL et ST-ÉMILION = Merlot, rive Droite (l’argile)."],
+["RA3","⏱️","Pourquoi le merlot réussit-il sur des sols argileux plus frais ?",["Il mûrit plus tôt que le cabernet","Il mûrit plus tard que le cabernet","Il n’a pas besoin de soleil","Il résiste au gel"],"Le merlot mûrit plus tôt : il n’a pas besoin des graviers chauds de la rive gauche.",""],
+["RA3","🇳🇿","Quelle région néo-zélandaise produit merlot et cabernet de style bordelais ?",["Hawke’s Bay","Central Otago","Marlborough","Martinborough"],"Hawke’s Bay, sur l’île du Nord, est assez chaude pour les cépages bordelais.",""],
+["RA3","🥘","Qu’est-ce qu’un « assemblage bordelais » ?",["Un mélange de cabernet sauvignon et de merlot (entre autres)","Un mélange de syrah et de grenache","Un pinot noir pur","Un mélange de chardonnay et de pinot noir"],"Bordeaux rouge = surtout merlot + cabernet sauvignon (+ cabernet franc).",""],
+
+// ===================== RA3 : SYRAH / SHIRAZ =====================
+["RA3","🌶️","Quel arôme est la signature de la syrah ?",["Le poivre noir","La rose","Le litchi","Le beurre"],"Syrah : fruits noirs, poivre noir, et avec l’âge cuir, viande, réglisse.","SYRAH = SHIRAZ = Saupoudré de poivre 🌶️ (S comme Spices)."],
+["RA3","🏔️","Quelles appellations du Rhône septentrional sont à base de syrah ?",["Hermitage, Côte-Rôtie, Crozes-Hermitage","Châteauneuf-du-Pape et Côtes du Rhône","Condrieu et Vouvray","Bandol et Fleurie"],"Rhône Nord = syrah (rouge) et viognier (Condrieu, blanc). Rhône Sud = grenache.","NORD = Syrah (S… comme Septentrional). SUD = Grenache."],
+["RA3","🦘","Comment s’appelle la syrah en Australie ?",["Shiraz","Garnacha","Primitivo","Pinotage"],"Même cépage : syrah en France, shiraz en Australie.",""],
+["RA3","🍫","Un shiraz de Barossa Valley est typiquement…",["Corsé, très mûr, fruits noirs, réglisse, chocolat","Léger et acide","Blanc et aromatique","Effervescent et doux"],"Barossa est chaud : shiraz puissants, alcoolisés, fruits noirs cuits, souvent chêne américain.","BAROSSA = BARRIQUE BAROQUE : tout est exagéré 🍫."],
+["RA3","🌧️","Un shiraz de Hunter Valley est plutôt…",["De corps moyen, aux notes terreuses","Très corsé et confituré","Toujours effervescent","Sucré"],"Hunter Valley : chaud et humide (nuages, pluie), donne des shiraz plus légers et terreux.",""],
+["RA3","🌸","Quel cépage blanc peut être ajouté à la syrah à Côte-Rôtie ?",["Le viognier","Le chardonnay","Le riesling","Le sauvignon blanc"],"Un peu de viognier, co-fermenté, apporte parfum et stabilise la couleur.",""],
+["RA3","🇫🇷","Dans quelle région du sud de la France trouve-t-on des assemblages syrah-grenache, comme le Minervois ?",["Le Languedoc","L’Alsace","La Loire","La Champagne"],"Minervois (Languedoc) : assemblages méditerranéens syrah, grenache.",""],
+
+// ===================== RA3 : SAUVIGNON BLANC =====================
+["RA3","🌿","Quels arômes typiques a un sauvignon blanc ?",["Herbe coupée, poivron vert, groseille à maquereau, fruit de la passion","Beurre et vanille","Pétrole et miel","Litchi et rose"],"Sauvignon blanc : très aromatique, herbacé, agrumes, fruits tropicaux en climat plus chaud ; acidité élevée.","SAUVIGNON = SAUVAGE : il sent l’herbe 🌿."],
+["RA3","🛢️","Comment vinifie-t-on le plus souvent le sauvignon blanc ?",["En inox, au frais, sans malolactique","En fût neuf avec malolactique","Par macération carbonique","Avec des raisins séchés"],"On préserve ses arômes primaires : inox, température fraîche, à boire jeune.",""],
+["RA3","🔥","Quelles appellations de la Loire sont à base de sauvignon blanc ?",["Sancerre et Pouilly-Fumé","Vouvray et Savennières","Muscadet et Anjou","Chablis et Mâcon"],"Sancerre, Pouilly-Fumé et Touraine : sauvignons frais, notes d’herbe et de pierre à fusil.","SANCERRE = SAUVIGNON (deux S) ; Pouilly-FUMÉ = ça fume la pierre à fusil 🔥."],
+["RA3","🥝","Quel est le style du sauvignon blanc de Marlborough (Nouvelle-Zélande) ?",["Très aromatique : fruit de la passion et herbacé intenses","Neutre et boisé","Sucré et léger","Oxydatif"],"Marlborough : journées ensoleillées et nuits fraîches, arômes explosifs, acidité vive.","MARLBOROUGH = MARAcuja (fruit de la passion) + herbe."],
+["RA3","🤝","À Bordeaux, avec quel cépage assemble-t-on souvent le sauvignon blanc ?",["Le sémillon","Le chardonnay","Le riesling","Le viognier"],"Bordeaux blanc (Graves, Pessac-Léognan) et Sauternes : sauvignon + sémillon, parfois boisé.",""],
+["RA3","🇿🇦","Quelles régions sud-africaines fraîches sont réputées pour le sauvignon blanc ?",["Elgin et Constantia","Stellenbosch et Paarl","Swartland et Robertson","Walker Bay et Mendoza"],"Elgin et Constantia sont rafraîchies par l’océan.",""],
+
+// ===================== RA3 : RIESLING =====================
+["RA3","🛢️","Quel arôme peut apparaître dans un riesling âgé ?",["Le pétrole (kérosène)","La banane","Le poivron vert","Le cassis"],"Riesling âgé : miel, toast, pétrole. C’est un signe de vieillissement, recherché.","RIESLING vieilli = station-essence ⛽."],
+["RA3","🍋","Quelles caractéristiques a le riesling ?",["Très aromatique, acidité élevée, rarement boisé","Neutre, faible acidité, toujours boisé","Rouge et tannique","Toujours effervescent"],"Riesling : fleurs, agrumes, fruits à chair blanche ; acidité tranchante ; du sec au très doux.",""],
+["RA3","🪵","Pourquoi le riesling est-il rarement vinifié en fût neuf ?",["Le chêne masquerait ses arômes délicats","Il est trop tannique","Il mûrit trop tard","Il a trop peu d’acidité"],"On préserve son fruit pur : inox ou vieux fûts neutres, pas de malolactique.",""],
+["RA3","🏔️","Quel est le style typique d’un riesling de la Mosel ?",["Léger, faible en alcool, très acide, souvent avec du sucre","Corsé, alcoolisé et boisé","Rouge et tannique","Muté et oxydatif"],"Mosel : pentes raides d’ardoise, climat très frais. Vins légers (parfois 8 %), acides, souvent demi-secs ou doux.","MOSEL = MOuSsE légère, petite plume 🪶."],
+["RA3","🇫🇷","Le riesling d’Alsace est généralement…",["Sec, plus corsé et plus alcoolisé qu’en Mosel","Toujours très sucré","Rouge","Effervescent"],"L’Alsace est abritée par les Vosges, sèche et ensoleillée : rieslings secs, plus de corps.",""],
+["RA3","🇩🇪","Quelles régions allemandes sont citées pour le riesling ?",["Mosel, Rheingau, Pfalz","Rioja, Navarra, Priorat","Barossa, Clare, Eden","Douro, Dão, Vinho Verde"],"Pfalz est plus chaude et produit davantage de vins secs.",""],
+["RA3","🍈","Quelles régions australiennes sont célèbres pour leurs rieslings secs au citron vert ?",["Clare Valley et Eden Valley","Barossa Valley et McLaren Vale","Yarra Valley et Margaret River","Hunter Valley et Coonawarra"],"Clare et Eden Valley : rieslings secs, citron vert, qui évoluent vers le toast et le pétrole.","CLARE et EDEN = deux jardins de citrons verts 🍈."],
+["RA3","🪜","Dans quel ordre croissant de sucre à la récolte sont les Prädikats allemands ?",["Kabinett, Spätlese, Auslese, Beerenauslese, Trockenbeerenauslese","Spätlese, Kabinett, Auslese, Trockenbeerenauslese, Beerenauslese","Auslese, Kabinett, Spätlese, Beerenauslese, Trockenbeerenauslese","Kabinett, Auslese, Spätlese, Trockenbeerenauslese, Beerenauslese"],"Kabinett (le moins mûr) → Spätlese (vendange tardive) → Auslese (sélection) → BA → TBA (baies botrytisées séchées).","« Kevin Saute Avec Ben et Tom » : Kabinett, Spätlese, Auslese, BA, TBA."],
+["RA3","🍂","Que signifie Spätlese ?",["Vendange tardive","Vin sec","Raisins gelés","Sélection de baies séchées"],"Spät = tard, Lese = récolte. Plus mûr que le Kabinett.","SPÄT = « s’paresseux », il arrive tard ⏰."],
+["RA3","🍯","Quels Prädikats sont presque toujours très doux, souvent issus de pourriture noble ?",["Beerenauslese et Trockenbeerenauslese","Kabinett et Spätlese","Trocken et Halbtrocken","Landwein et Qualitätswein"],"BA et TBA : raisins botrytisés, vins liquoreux rares et chers.",""],
+["RA3","🌵","Que signifie la mention allemande « Trocken » ?",["Sec","Demi-sec","Doux","Effervescent"],"Trocken = sec. Halbtrocken = demi-sec.","TROCKEN = TROP sec 🌵 ; HALBtrocken = la moitié."],
+["RA3","🧊","Avec quels raisins fait-on un Eiswein ?",["Des raisins gelés naturellement sur la vigne","Des raisins botrytisés séchés","Des raisins pas mûrs","Des raisins rouges uniquement"],"Eiswein : vin de glace, très doux et très acide, sans botrytis.",""],
+
+// ===================== RA3 : PINOT GRIS / GRIGIO =====================
+["RA3","🇮🇹","Quel est le style typique d’un pinot grigio italien ?",["Léger, sec, neutre, pomme verte et citron","Corsé, doux et épicé","Rouge et tannique","Boisé et beurré"],"Pinot grigio (Italie, Delle Venezie, Friuli) : vendangé tôt, vif, léger, simple.","GRIGIO = GRIS clair, léger comme l’eau 💧."],
+["RA3","🇫🇷","Quel est le style typique d’un pinot gris d’Alsace ?",["Corsé, fruits mûrs (pêche), épices, parfois demi-sec","Très léger et neutre","Rouge et tannique","Effervescent et sec uniquement"],"Même cépage que le pinot grigio, mais en Alsace il est récolté plus mûr : riche, épicé, parfois doux.","GRIS d’Alsace = gros câlin, riche 🍑."],
+["RA3","🗺️","Où trouve-t-on du pinot grigio en Italie ?",["Delle Venezie et Friuli-Venezia Giulia","Toscane et Piémont","Pouilles et Sicile","Abruzzes uniquement"],"Le nord-est de l’Italie : Delle Venezie, Friuli, IGP Veneto.",""],
+
+// ===================== RA3 : ÉTIQUETTES =====================
+["RA3","🏷️","Que signifie « Bordeaux Supérieur » par rapport à « Bordeaux » ?",["Des règles un peu plus strictes (concentration, alcool minimum)","Un Grand Cru","Un vin plus vieux de 10 ans","Un vin blanc doux"],"Bordeaux Supérieur : rendements plus faibles et plus d’alcool minimum que le Bordeaux simple.",""],
+["RA3","🏅","Où trouve-t-on la mention « Cru Bourgeois » ?",["Dans le Médoc (Bordeaux)","En Bourgogne","En Alsace","En Champagne"],"Cru Bourgeois : classement de châteaux du Médoc, sous les Crus Classés.",""],
+["RA3","🏆","À quoi correspond la mention « Grand Cru Classé » à Bordeaux ?",["À un château classé (ex. classement de 1855)","À une parcelle de vigne, comme en Bourgogne","À un vin effervescent","À un vin sans IG"],"À Bordeaux, on classe des châteaux (domaines). En Bourgogne, on classe des parcelles.","Bordeaux classe les CHÂTEAUX 🏰, la Bourgogne classe les TERRES 🌱."],
+["RA3","🏔️","Qu’est-ce que l’Alsace Grand Cru ?",["Une AOP pour les meilleurs coteaux d’Alsace","Un vin d’assemblage de toute l’Alsace","Un effervescent d’Alsace","Un vin rouge d’Alsace"],"Alsace Grand Cru : des lieux-dits délimités, surtout riesling, gewurztraminer, pinot gris, muscat.",""],
+["RA3","🇫🇷","D’où viennent les vins IGP Pays d’Oc ?",["Du Languedoc-Roussillon","De Bourgogne","De la Loire","D’Alsace"],"IGP Pays d’Oc : grande zone du sud de la France, souvent étiquetée par cépage (merlot, chardonnay…).",""],
+];
+const Q3 = [
+// ===================== RA4 : NOIRS RÉGIONAUX =====================
+["RA4","🍒","Quel cépage donne le Beaujolais ?",["Le gamay","Le pinot noir","La syrah","Le merlot"],"Beaujolais = gamay : fruits rouges (framboise, cerise), tanins faibles, acidité élevée.","GAMAY = GAI 😄 : fruité, léger, à boire jeune."],
+["RA4","🍌","Quelle technique, typique du Beaujolais, donne des arômes de banane et de bonbon ?",["La macération carbonique","La pourriture noble","Le passerillage","L’élevage sous flor"],"Grappes entières sous CO₂ : vins très fruités, peu tanniques.",""],
+["RA4","🌸","Quelle est la hiérarchie du Beaujolais, de la base au sommet ?",["Beaujolais < Beaujolais Villages < Crus (ex. Fleurie)","Fleurie < Beaujolais < Beaujolais Villages","Beaujolais Villages < Beaujolais < Fleurie","Tous au même niveau"],"Les crus du Beaujolais (Fleurie, Morgon, Moulin-à-Vent…) sont les meilleurs, et plus concentrés.","FLEURIE = la FLEUR 🌸 au sommet du Beaujolais."],
+["RA4","🍓","Quelles caractéristiques a le grenache ?",["Alcool élevé, couleur légère, fraise et épices","Couleur très foncée, alcool faible","Acidité très élevée, tanins très élevés","Arômes de pétrole et de miel"],"Grenache : aime le chaud, mûrit tard, beaucoup de sucre donc d’alcool ; fruits rouges, épices (poivre blanc).","GRENACHE = GRENADINE 🍓 + chaleur."],
+["RA4","🪨","Quelle grande appellation du Rhône méridional est à base de grenache ?",["Châteauneuf-du-Pape","Hermitage","Côte-Rôtie","Condrieu"],"Châteauneuf-du-Pape : galets roulés, assemblages dominés par le grenache, vins puissants.","Le PAPE 👑 boit du GRENACHE au Sud."],
+["RA4","🇫🇷","Quel est le cépage dominant des Côtes du Rhône ?",["Le grenache","La syrah","Le gamay","Le cabernet sauvignon"],"Côtes du Rhône et Côtes du Rhône Villages : surtout grenache, avec syrah et mourvèdre.",""],
+["RA4","🌸","Quelle région française est célèbre pour ses rosés secs et pâles à base de grenache ?",["Côtes de Provence","Alsace","Bourgogne","Champagne"],"Provence : rosés pâles, secs, fruits rouges légers.",""],
+["RA4","🇪🇸","Comment s’appelle le grenache en Espagne ?",["Garnacha","Tempranillo","Monastrell","Albariño"],"Garnacha en Espagne : Rioja (assemblage), Navarra (rosés), Priorat (vins puissants).",""],
+["RA4","⛰️","Quelle région catalane fait des garnachas très concentrées, issues de vieilles vignes sur sols d’ardoise ?",["Priorat","Rías Baixas","Ribera del Duero","Navarra"],"Priorat : coteaux escarpés, sols d’ardoise (llicorella), petits rendements, vins puissants.",""],
+["RA4","🦘","Quelles régions australiennes sont citées pour le grenache ?",["Barossa Valley et McLaren Vale","Yarra Valley et Clare Valley","Coonawarra et Margaret River","Hunter Valley et Tasmanie"],"Barossa et McLaren Vale ont de vieilles vignes de grenache, souvent en assemblage GSM.",""],
+["RA4","🇪🇸","Quel est le grand cépage noir de Rioja et Ribera del Duero ?",["Le tempranillo","Le grenache","Le cabernet sauvignon","Le nebbiolo"],"Tempranillo : fruits rouges (fraise, cerise), tanins et acidité moyens ; souvent élevé en chêne.","TEMPRANILLO = TEMPRANO = précoce ⏰ (il mûrit tôt)."],
+["RA4","🥥","Quels arômes apporte le chêne américain souvent utilisé en Rioja ?",["Vanille et noix de coco","Pomme verte et citron","Poivron vert","Litchi"],"Le chêne américain donne des notes plus sucrées que le français : vanille, coco.","Rioja = cocotier 🥥 + vanille."],
+["RA4","🏔️","Pourquoi le tempranillo de Ribera del Duero est-il souvent plus concentré qu’à Rioja ?",["Altitude : journées chaudes et nuits fraîches","Il est mélangé à du blanc","Il est muté","Il est vendangé avant maturité"],"Haut plateau : grands écarts jour/nuit, vins plus colorés et plus corsés.",""],
+["RA4","🪜","Dans l’ordre croissant de vieillissement minimum, les mentions espagnoles sont…",["Joven < Crianza < Reserva < Gran Reserva","Crianza < Joven < Gran Reserva < Reserva","Reserva < Crianza < Joven < Gran Reserva","Gran Reserva < Reserva < Crianza < Joven"],"Joven : pas ou peu d’élevage. Crianza : ~2 ans. Reserva : ~3 ans. Gran Reserva : ~5 ans (avec du fût).","« Jeune Crie, Réserve Grand-père » 👶➡️👴 (J, C, R, GR)."],
+["RA4","👴","Quelle mention espagnole indique le vieillissement le plus long ?",["Gran Reserva","Reserva","Crianza","Joven"],"Gran Reserva : au moins 5 ans d’élevage dont une part en fût, seulement les meilleures années.",""],
+["RA4","🍷","Quelle région catalane est citée pour le tempranillo ?",["Catalunya","Rías Baixas","Jerez","Douro"],"La DO Catalunya produit des tempranillos, souvent étiquetés par cépage.",""],
+["RA4","🌹","Quel cépage piémontais donne une couleur pâle mais des tanins et une acidité très élevés ?",["Le nebbiolo","Le barbera","Le sangiovese","Le gamay"],"Nebbiolo : couleur claire, tanins et acidité très élevés, arômes de cerise, rose, violette, puis goudron et cuir.","NEBBIOLO = « goudron et roses » 🌹 : beau mais piquant."],
+["RA4","🏰","Quelles appellations sont à base de nebbiolo ?",["Barolo et Barbaresco","Chianti et Brunello","Valpolicella et Soave","Gavi et Asti"],"Barolo et Barbaresco (Piémont) : grands vins de garde, 100 % nebbiolo.","Les 3 B du Piémont : BAROLO, BARBARESCO = nebbiolo ; BARBERA = cépage à part."],
+["RA4","🍒","Quel cépage piémontais a une couleur profonde, une acidité élevée et des tanins faibles à moyens ?",["Le barbera","Le nebbiolo","Le cortese","Le corvina"],"Barbera (Barbera d’Asti) : cerise noire, prune, acidité vive, peu tannique. L’inverse du nebbiolo !","BARBERA = foncé mais doux de tanins 🍒."],
+["RA4","🇮🇹","Quel est le cépage du Chianti ?",["Le sangiovese","Le nebbiolo","Le montepulciano","Le corvina"],"Toscane = sangiovese : cerise rouge, prune, herbes séchées, acidité et tanins élevés.","SANGIOVESE = « sang de Jupiter » 🩸, cœur de la Toscane."],
+["RA4","🐓","Que désigne « Chianti Classico » ?",["La zone historique, au cœur de la région du Chianti","Un Chianti effervescent","Un Chianti blanc","Un Chianti obligatoirement vieilli 10 ans"],"Classico = zone d’origine historique, souvent de meilleure qualité. Le symbole est le coq noir.",""],
+["RA4","🏆","Quel vin toscan, 100 % sangiovese, est connu pour son long vieillissement ?",["Brunello di Montalcino","Montepulciano d’Abruzzo","Barbera d’Asti","Amarone"],"Brunello di Montalcino : sangiovese pur, long élevage obligatoire, vins de garde.","BRUNELLO = BRUN : il vieillit longtemps 🟤."],
+["RA4","📆","Que signifie « Riserva » en Italie ?",["Un vieillissement minimum plus long que la version de base","Un vin plus sucré","Un vin de raisins séchés","Un vin effervescent"],"Riserva : élevage plus long que le vin de base de la même appellation.",""],
+["RA4","🍒","Quel est le cépage principal de la Valpolicella ?",["Le corvina","Le sangiovese","Le nebbiolo","Le barbera"],"Corvina (Vénétie) : léger, cerise rouge, acidité élevée.","Corvina, Vénétie, Valpolicella : tout en V ✌️."],
+["RA4","🍇","Comment est fait l’Amarone della Valpolicella ?",["Avec des raisins séchés, fermenté jusqu’au sec","Avec des raisins gelés","Par macération carbonique","Par mutage à l’eau-de-vie"],"Amarone : raisins passerillés, vin sec, corsé, très alcoolisé (15 % et plus).","AMARONE = AMER (sec) ; RECIOTO = RÉCréation sucrée 🍬."],
+["RA4","🍬","Quelle est la différence entre Recioto della Valpolicella et Amarone ?",["Le Recioto est doux, l’Amarone est sec","Le Recioto est blanc, l’Amarone rouge","Le Recioto est effervescent","Aucune différence"],"Tous deux sont faits de raisins séchés ; la fermentation du Recioto est arrêtée, il garde du sucre.",""],
+["RA4","⚠️","Quel est le cépage du Montepulciano d’Abruzzo ?",["Le montepulciano","Le sangiovese","Le nebbiolo","Le primitivo"],"Montepulciano d’Abruzzo : cépage montepulciano, couleur profonde, fruits noirs, tanins. Ne pas confondre avec Vino Nobile di Montepulciano (village toscan, sangiovese).",""],
+["RA4","🇺🇸","Quel cépage s’appelle zinfandel en Californie et primitivo dans les Pouilles ?",["Le même cépage","Deux cépages totalement différents","Le grenache","Le tempranillo"],"Zinfandel = primitivo : fruits noirs très mûrs, alcool élevé.","ZIN = PRIM, deux noms, un cépage (Californie 🇺🇸 / Puglia 🇮🇹)."],
+["RA4","🍇","Quel est un défi de culture du zinfandel ?",["Les grappes mûrissent de façon inégale","Il ne mûrit jamais","Il ne donne que du blanc","Il gèle toujours"],"Dans une même grappe, raisins secs et raisins verts : arômes de fruits cuits et de fruits frais mêlés.",""],
+["RA4","🇿🇦","Qu’est-ce que le pinotage ?",["Un croisement sud-africain de pinot noir et de cinsault","Un pinot noir de Bourgogne","Un clone de merlot","Un cépage blanc de Loire"],"Pinotage : spécialité d’Afrique du Sud (Western Cape), fruits noirs, parfois notes fumées.","PINOTAGE = PINOT noir + cinsault, né en Afrique du Sud 🇿🇦."],
+["RA4","🤝","Qu’est-ce qu’un « Cape Blend » ?",["Un assemblage sud-africain contenant du pinotage","Un effervescent sud-africain","Un chenin blanc doux","Un vin muté"],"Cape Blend : rouge d’Afrique du Sud qui comprend du pinotage.",""],
+["RA4","🇨🇱","Quel cépage noir est la spécialité du Chili (Valle Central) ?",["La carmenère","Le malbec","Le pinotage","Le tempranillo"],"Carmenère : fruits noirs, épices, notes herbacées (poivron vert).","CARMENÈRE = CHILI 🌶️ (le C de Chili)."],
+["RA4","🇦🇷","Quel cépage est l’emblème de Mendoza, en Argentine ?",["Le malbec","La carmenère","Le pinotage","Le zinfandel"],"Malbec de Mendoza : vignobles en altitude, couleur profonde, fruits noirs, souvent boisé.","MALBEC = Mendoza (M+M) 🇦🇷."],
+["RA4","⛰️","Pourquoi les vignobles de Mendoza sont-ils plantés en altitude ?",["Pour la fraîcheur, sinon il fait trop chaud","Pour éviter la sécheresse","Pour avoir plus de pluie","Pour favoriser la pourriture noble"],"L’altitude compense la chaleur d’une région désertique ; l’irrigation vient des Andes.",""],
+
+// ===================== RA4 : BLANCS RÉGIONAUX =====================
+["RA4","🍐","Quelles caractéristiques a le chenin blanc ?",["Acidité élevée, du sec au doux et effervescent","Faible acidité, toujours sec","Rouge tannique","Toujours muté"],"Chenin blanc : pomme, coing, miel avec l’âge ; acidité élevée qui permet tous les styles.","CHENIN = CHaméléon de la Loire : sec, demi-sec, doux, pétillant."],
+["RA4","🏰","Quelle appellation de la Loire est à base de chenin blanc ?",["Vouvray","Sancerre","Pouilly-Fumé","Muscadet"],"Vouvray (Touraine) : chenin blanc, du sec au doux et en effervescent.","VOUVRAY = « VOUs aimez le CHENIN » 🐕."],
+["RA4","🇿🇦","Dans quel pays du Nouveau Monde le chenin blanc est-il très planté ?",["L’Afrique du Sud","La Nouvelle-Zélande","Le Chili","L’Argentine"],"L’Afrique du Sud (Western Cape) est le premier vignoble de chenin au monde.",""],
+["RA4","🍯","Quel cépage est la base du Sauternes, avec le sauvignon blanc ?",["Le sémillon","Le chardonnay","Le chenin blanc","Le muscat"],"Sauternes : sémillon (+ sauvignon) atteints de pourriture noble ; miel, abricot, marmelade.","SÉMILLON = SAUTERNES ☁️🍯 (brumes du Ciron)."],
+["RA4","🦘","Quel est le style typique d’un sémillon de Hunter Valley ?",["Vendangé tôt, faible alcool, acide, qui vieillit vers le toast et le miel","Très doux et botrytisé","Muté et oxydatif","Corsé et boisé, à boire jeune"],"Hunter Valley sémillon : environ 11 % d’alcool, citron, puis toast, noisette et miel après des années en bouteille.",""],
+["RA4","🍑","Quel est le cépage de Condrieu ?",["Le viognier","La syrah","Le chardonnay","Le marsanne"],"Condrieu (Rhône Nord) : viognier, abricot, pêche, fleurs, corps plein, acidité moyenne.","VIOGNIER = VIOLETTE + abricot 🍑 : un parfum."],
+["RA4","🌹","Quels arômes sont typiques du gewurztraminer ?",["Rose, litchi, épices","Herbe coupée et poivron","Cassis et menthe","Pétrole et citron vert"],"Gewurztraminer : très aromatique, rose, litchi, gingembre ; corps plein, acidité faible ; Alsace.","GEWÜRZ = ÉPICE en allemand 🌶️ + rose 🌹 + litchi."],
+["RA4","🇫🇷","Dans quelle région française le gewurztraminer est-il un cépage majeur ?",["L’Alsace","La Loire","La Bourgogne","Le Rhône"],"Alsace et Alsace Grand Cru.",""],
+["RA4","🐟","Quel cépage donne le Verdicchio dei Castelli di Jesi (Marches) ?",["Le verdicchio","Le cortese","Le fiano","Le garganega"],"Verdicchio : blanc vif, acidité élevée, pomme verte, citron, souvent une pointe d’amande.","VERDICCHIO = VERT 💚 vif."],
+["RA4","🏰","Quel est le cépage du Gavi (Piémont) ?",["Le cortese","Le garganega","Le verdicchio","L’arneis"],"Gavi : cortese, blanc léger, sec, acidité élevée, pomme verte.","GAVI = CORTESE (« courtois », poli) 🎩."],
+["RA4","🍑","Quel est le cépage du Soave (Vénétie) ?",["Le garganega","Le cortese","Le pinot grigio","Le fiano"],"Soave : garganega, pomme, pêche, notes d’amande. Recioto di Soave = version douce, raisins séchés.","SOAVE = SUAVE 🍑 : garganega, comme un « gargarisme » suave."],
+["RA4","🍬","Qu’est-ce que le Recioto di Soave ?",["Un blanc doux de raisins garganega séchés","Un rouge sec de corvina","Un effervescent","Un vin muté"],"Recioto = raisins séchés, vin doux. Existe en blanc (Soave) et en rouge (Valpolicella).",""],
+["RA4","🌋","Quel est le cépage du Fiano di Avellino (Campanie) ?",["Le fiano","Le garganega","Le verdicchio","Le cortese"],"Fiano : blanc du sud de l’Italie, corps moyen à plein, pêche, melon, notes de noisette.",""],
+["RA4","🐚","Quelle région espagnole humide et atlantique produit l’albariño ?",["Rías Baixas","Rioja","Priorat","Jerez"],"Rías Baixas (Galice) : albariño aromatique, pêche, agrumes, acidité élevée, souvent en inox.","ALBARIÑO = la mer 🐚 : parfait avec les fruits de mer."],
+["RA4","🇭🇺","Quel cépage donne le Tokaji de Hongrie ?",["Le furmint","Le riesling","Le sémillon","Le muscat"],"Furmint : acidité très élevée, secs ou liquoreux ; le Tokaji Aszú est doux, à base de baies botrytisées.","FURMINT = FUROR hongrois 🇭🇺, acide comme une flèche."],
+["RA4","🍯","Que signifie « Aszú » sur une étiquette de Tokaj ?",["Des baies atteintes de pourriture noble, donc un vin doux","Un vin sec","Un vin effervescent","Un vin rouge"],"Les baies aszú (botrytisées) sont ajoutées à un vin de base : vin liquoreux, très acide.",""],
+["RA4","🏷️","Que signifie « Classico » en Italie (Chianti, Soave, Valpolicella) ?",["Le cœur historique de l’appellation","Un vin sans bois","Un vin doux","Un vin de moins de 2 ans"],"Classico désigne la zone historique d’origine, souvent sur les meilleurs coteaux.",""],
+];
+const Q4 = [
+// ===================== RA5 : EFFERVESCENTS =====================
+["RA5","🍾","Où a lieu la deuxième fermentation dans la méthode traditionnelle ?",["Dans la bouteille","Dans une cuve close","Dans un fût de chêne","Il n’y a pas de deuxième fermentation"],"Méthode traditionnelle : vin de base + liqueur de tirage (sucre + levures), 2e fermentation dans la bouteille où il sera vendu.","TRADItionnelle = bouTeille (deux T) 🍾 ; CUVE = Charmat."],
+["RA5","🥐","Quels arômes apporte un long élevage sur lies en bouteille ?",["Pain, biscuit, brioche","Fruits tropicaux","Poivron vert","Poivre noir"],"L’autolyse des levures mortes donne des notes de pain grillé, biscuit, brioche.","Champagne âgé = boulangerie 🥐."],
+["RA5","🍬","Quel est le rôle de la liqueur de tirage ?",["Lancer la deuxième fermentation (sucre + levures)","Fixer le niveau de sucre final","Ajouter de l’alcool","Retirer le dépôt"],"Tirage = démarrage de la prise de mousse. Expédition (dosage) = sucre final après dégorgement.","TIRAGE = Tir de départ 🔫 ; EXPÉDITION = on Expédie le vin fini 📦."],
+["RA5","🔄","À quoi sert le remuage ?",["Faire glisser le dépôt de levures vers le goulot","Mélanger les cépages","Ajouter du sucre","Refroidir le vin"],"On incline et tourne les bouteilles peu à peu pour amener le dépôt dans le col.",""],
+["RA5","❄️","Qu’est-ce que le dégorgement ?",["Retirer le dépôt de levures du goulot","Ajouter des levures","Mettre le vin en fût","Faire sécher les raisins"],"Le col est gelé, on ouvre et la pression expulse le glaçon de dépôt.",""],
+["RA5","🍯","Qu’est-ce qui fixe le niveau de sucre d’un champagne (Brut, Demi-Sec…) ?",["La liqueur d’expédition (dosage)","La liqueur de tirage","Le remuage","La vendange"],"Après le dégorgement, on ajoute le dosage : plus ou moins sucré selon le style.",""],
+["RA5","🌵","Que signifie « Brut » sur une bouteille d’effervescent ?",["Sec","Très doux","Rosé","Non millésimé"],"Brut = sec, c’est le style le plus courant. Demi-Sec = nettement doux.","BRUT = BRUTalement sec 🌵 ; DEMI-SEC = à moitié… donc doux !"],
+["RA5","🍰","Que signifie « Demi-Sec » sur un champagne ?",["Doux, à servir au dessert","Totalement sec","Rosé","Millésimé"],"Contre-intuitif : Demi-Sec est nettement sucré.",""],
+["RA5","🍇","Quels sont les trois cépages principaux du Champagne ?",["Chardonnay, pinot noir, meunier","Chardonnay, sauvignon, riesling","Pinot noir, gamay, syrah","Glera, muscat, chardonnay"],"Champagne : chardonnay (finesse), pinot noir (structure), meunier (fruit).","« Charles, Pierre et Monique » : CHARdonnay, PInot noir, MEUnier 👨‍👨‍👦."],
+["RA5","🥶","Pourquoi le climat de la Champagne convient-il aux effervescents ?",["Il est frais : raisins acides et peu sucrés","Il est très chaud : raisins très mûrs","Il est chaud et sec : raisins très sucrés","Il est humide : pourriture noble fréquente"],"Climat frais = acidité élevée, alcool modéré : la base idéale d’un effervescent.",""],
+["RA5","📅","Qu’est-ce qu’un champagne « Non-Vintage » (non millésimé) ?",["Un assemblage de plusieurs années pour un style constant","Un champagne d’une seule grande année","Un champagne sans bulles","Un champagne rosé"],"Non millésimé : on mélange des vins de réserve de plusieurs années. C’est la majorité des champagnes.",""],
+["RA5","🏆","Qu’est-ce qu’un champagne « Vintage » (millésimé) ?",["Issu d’une seule année, souvent une très bonne année","Un mélange de plusieurs années","Un champagne de moins d’un an","Un champagne doux"],"Millésimé : uniquement les vins d’une année, élevé plus longtemps sur lies.",""],
+["RA5","🇪🇸","Comment est fait le Cava ?",["Par la méthode traditionnelle, en Espagne","Par la méthode en cuve, en Italie","Par mutage","Par macération carbonique"],"Cava : effervescent espagnol (surtout Catalogne), même méthode que le Champagne.",""],
+["RA5","🇿🇦","Que signifie « Cap Classique » ?",["Un effervescent sud-africain méthode traditionnelle","Un rouge sud-africain","Un vin muté sud-africain","Un chenin blanc doux"],"Méthode Cap Classique = méthode traditionnelle en Afrique du Sud.","CAP CLASSIQUE = CLASSIQUE = méthode traditionnelle (Cap de Bonne-Espérance)."],
+["RA5","🫧","Où a lieu la deuxième fermentation dans la méthode en cuve ?",["Dans une grande cuve close sous pression","Dans chaque bouteille","Dans un fût ouvert","Sous voile de flor"],"Méthode en cuve (Charmat) : rapide, moins chère, préserve les arômes de fruit frais.",""],
+["RA5","🍐","Quel est le cépage du Prosecco ?",["La glera","Le moscato","Le chardonnay","Le garganega"],"Prosecco (Vénétie) : glera, méthode en cuve, poire, pomme, fleurs, à boire jeune.","GLERA = Prosecco = POIRE 🍐 (Glera = Gai et Léger)."],
+["RA5","🍑","Quel est le style de l’Asti ?",["Doux, léger (environ 7 %), parfums de raisin, fleurs, pêche","Sec et brioché","Rouge tannique","Muté et oxydatif"],"Asti (Piémont) : muscat (moscato), une seule fermentation en cuve close arrêtée tôt : doux, peu alcoolisé.","ASTI = muscAT (ce qui rime) 🍑 : doux et léger."],
+["RA5","🍇","Quel cépage aromatique donne l’Asti ?",["Le muscat (moscato)","La glera","Le chardonnay","Le cortese"],"Le muscat sent le raisin frais, la fleur d’oranger, la pêche.",""],
+["RA5","🌎","Les effervescents du Nouveau Monde (Australie, NZ, Californie) utilisent souvent…",["Chardonnay et pinot noir","Glera et muscat","Tempranillo et grenache","Palomino et PX"],"Pour les effervescents haut de gamme, le Nouveau Monde utilise les cépages du Champagne, dans des zones fraîches.",""],
+
+// ===================== RA5 : VINS MUTÉS =====================
+["RA5","🥃","Qu’est-ce qu’un vin muté (fortifié) ?",["Un vin auquel on a ajouté de l’alcool (eau-de-vie de raisin)","Un vin effervescent","Un vin de raisins séchés","Un vin élevé longtemps en fût"],"Muter = ajouter de l’eau-de-vie. Xérès et Porto sont les deux vins mutés au programme.",""],
+["RA5","🇵🇹","Quand ajoute-t-on l’eau-de-vie dans la fabrication du Porto ?",["Pendant la fermentation, pour l’arrêter","Après la fermentation complète","Pendant l’élevage en fût","Avant la fermentation"],"On arrête la fermentation : le Porto reste doux (sucre naturel) et alcoolisé (environ 20 %).","PORTO = on coupe la fête PENDANT 🛑 ; XÉRÈS = APRÈS (sec)."],
+["RA5","🇪🇸","Quand ajoute-t-on l’eau-de-vie dans la fabrication du Xérès ?",["Après la fermentation, le vin est donc sec","Pendant la fermentation pour garder du sucre","Avant la fermentation","Jamais"],"Le Xérès est muté après une fermentation complète : tous les Xérès sont secs à la base, on peut les adoucir ensuite.",""],
+["RA5","🍞","Qu’est-ce que la flor ?",["Un voile de levures qui protège le vin de l’oxygène","La pourriture noble","Un type de fût","Le dépôt du Porto Vintage"],"La flor se développe sur certains Xérès vers 15 % d’alcool ; elle donne des arômes de pain, de pâte et d’amande.","FLOR = couvercle de levures 🍞 qui bloque l’air."],
+["RA5","🥨","Quel est le style d’un Fino ?",["Pâle, sec, élevé sous flor, notes d’amande et de pain","Brun, doux, raisins secs","Rouge et fruité","Ambré, doux, caramel"],"Fino : sec, léger, pâle ; se sert frais, se boit vite après ouverture.","FINO = FIN et pâle comme une feuille 📄."],
+["RA5","🌰","Quel est le style d’un Amontillado ?",["D’abord sous flor puis oxydatif, ambré, noisette, sec","Toujours doux","Pâle et sous flor uniquement","Rouge"],"Amontillado : commence comme un Fino, puis la flor meurt et le vin s’oxyde : couleur ambre, notes de noisette.","AMONTILLADO = A + MONTÉE : il commence Fino et monte vers l’ambre 🌰."],
+["RA5","🟤","Quel est le style d’un Oloroso ?",["Élevage oxydatif sans flor, brun, sec, noix, caramel","Pâle et sous flor","Rouge et doux","Effervescent"],"Oloroso : muté à environ 17 %, trop fort pour la flor ; vieillit au contact de l’air.","OLOROSO = « odorant », vieux meuble en noyer 🟤."],
+["RA5","🍯","Comment obtient-on un Pale Cream ?",["En adoucissant un Fino","En adoucissant un Oloroso","Avec des raisins séchés uniquement","Par la méthode traditionnelle"],"Pale Cream = Fino + sucre. Medium = Amontillado adouci. Cream = Oloroso adouci.","Pale (Fino) → Medium (Amontillado) → Cream (Oloroso) : du plus clair au plus foncé."],
+["RA5","🍫","Comment obtient-on un Cream Sherry ?",["En adoucissant un Oloroso","En adoucissant un Fino","En adoucissant un Amontillado","Avec des raisins pedro ximénez seuls"],"Cream : Oloroso adouci, brun, doux, notes de noix et de caramel.",""],
+["RA5","🍇","Qu’est-ce qu’un PX (Pedro Ximénez) ?",["Un Xérès très doux, presque noir, de raisins séchés","Un Fino très sec","Un Porto blanc","Un effervescent"],"PX : raisins séchés au soleil, vin très sucré, sirupeux, arômes de figue, raisin sec, café.","PX = Pruneaux eXtrêmes 🍇 : le plus doux."],
+["RA5","🍇","Quel est le cépage de base de la plupart des Xérès secs ?",["Le palomino","Le pedro ximénez","Le tempranillo","Le muscat"],"Palomino : cépage neutre idéal pour la flor et l’oxydation. PX sert aux Xérès doux.",""],
+["RA5","🔴","Qu’est-ce qu’un Porto Ruby ?",["Un porto jeune, rouge, fruité, peu élevé","Un porto oxydatif brun","Un porto blanc sec","Un porto millésimé de 50 ans"],"Ruby : élevage court en grands contenants, fruits rouges et noirs, à boire jeune.","RUBY = RUBIS 🔴 : jeune et fruité."],
+["RA5","🍂","Qu’est-ce qu’un Porto Tawny ?",["Un porto élevé longtemps en petits fûts, couleur tuilée, noix, caramel","Un porto jeune violet","Un porto rosé","Un porto effervescent"],"Tawny (fauve) : oxydation lente en fût, perd sa couleur, notes de noix, caramel, fruits secs. Il existe des Tawny 10, 20 ans…","TAWNY = fauve 🦁 (la couleur du lion)."],
+["RA5","📅","Qu’est-ce qu’un LBV (Late Bottled Vintage) ?",["Un porto d’une seule année, élevé 4 à 6 ans en fût, prêt à boire","Un porto non millésimé","Un tawny de 40 ans","Un porto blanc"],"LBV : millésimé, mis en bouteille plus tard que le Vintage, donc prêt à boire à la sortie.","LBV = « Late » = en retard ⏰ pour la mise en bouteille."],
+["RA5","👑","Qu’est-ce qu’un Porto Vintage ?",["Le porto des meilleures années, mis en bouteille jeune, qui vieillit en bouteille","Un porto oxydatif de plusieurs années","Un porto léger à boire tout de suite","Un porto blanc"],"Vintage : mis en bouteille après environ 2 ans, il vieillit des décennies et forme un dépôt : il faut le carafer.",""],
+["RA5","⭐","Qu’est-ce qu’un Ruby Reserve ?",["Un ruby de meilleure qualité, plus concentré","Un tawny de 10 ans","Un porto blanc","Un porto millésimé"],"Ruby Reserve : sélection de meilleurs vins, plus d’intensité que le ruby simple.",""],
+["RA5","🫗","Quel porto faut-il en général carafer à cause de son dépôt ?",["Le Vintage","Le Ruby","Le Tawny 10 ans","Le Ruby Reserve"],"Non filtré et vieilli en bouteille, le Vintage forme un dépôt épais.",""],
+["RA5","🗺️","Dans quelle vallée portugaise est produit le Porto ?",["La vallée du Douro","Le Dão","L’Alentejo","Jerez"],"Le Porto vient de la vallée du Douro, chaude et escarpée, et vieillit traditionnellement à Vila Nova de Gaia (Porto).",""],
+
+// ===================== RA6 : SERVICE, CONSERVATION, ACCORDS =====================
+["RA6","🛏️","Comment stocker une bouteille fermée par un bouchon de liège ?",["Couchée, pour garder le bouchon humide","Debout, pour que le dépôt tombe","Debout, dans une cuisine chaude","Couchée, près d’une fenêtre"],"Couchée, au frais (température constante), à l’abri de la lumière et des vibrations.","Le bouchon doit « boire » 🛏️ : bouteille couchée."],
+["RA6","🌡️","Quelles conditions sont idéales pour conserver le vin ?",["Frais, constant, sombre, sans vibrations","Chaud et lumineux","Avec de grands écarts de température","Près d’une source de chaleur"],"Ennemis du vin : chaleur, variations de température, lumière, vibrations, odeurs fortes.",""],
+["RA6","🧊","À quelle température servir un vin doux ?",["Bien frais, 6-8 °C","15-18 °C","Température ambiante (20 °C)","12-13 °C"],"Vins doux : très frais, 6-8 °C.","Le plus doux = le plus froid 🍦."],
+["RA6","🍾","À quelle température servir un effervescent ?",["Bien frais, 6-10 °C","15-18 °C","13 °C","20 °C"],"Effervescents : 6-10 °C, cela limite aussi la mousse à l’ouverture.",""],
+["RA6","🥂","À quelle température servir un blanc léger ou un rosé ?",["Frais, 7-10 °C","15-18 °C","2-4 °C","20 °C"],"Blancs légers à moyens et rosés : 7-10 °C.",""],
+["RA6","🪵","À quelle température servir un blanc corsé et boisé ?",["Légèrement frais, 10-13 °C","2-4 °C","18-20 °C","6-8 °C"],"Un blanc boisé corsé trop froid perd ses arômes : 10-13 °C.",""],
+["RA6","🍒","À quelle température servir un rouge léger (ex. Beaujolais) ?",["Légèrement frais, autour de 13 °C","6-8 °C","18-20 °C","25 °C"],"Rouges légers : environ 13 °C, pour mettre le fruit en valeur.",""],
+["RA6","🍷","À quelle température servir un rouge moyen à corsé ?",["15-18 °C","6-8 °C","10 °C","22-25 °C"],"Rouges moyens à corsés : 15-18 °C. Trop chaud = l’alcool ressort ; trop froid = tanins durs.","Rouge corsé = température « chambre » d’autrefois, 15-18 °C."],
+["RA6","🥶","Que se passe-t-il si on sert un rouge tannique trop froid ?",["Les tanins paraissent plus durs et amers","Il devient plus fruité","Il devient sucré","Il pétille"],"Le froid accentue l’astringence des tanins.",""],
+["RA6","🍾","Comment ouvrir une bouteille d’effervescent en sécurité ?",["Incliner la bouteille, tenir le bouchon et tourner la bouteille","Secouer puis faire sauter le bouchon","Tourner le bouchon en tenant la bouteille fixe, puis le laisser sauter","Ouvrir la bouteille à température ambiante pour plus de mousse"],"Bouteille bien fraîche, inclinée à 45°, pouce sur le bouchon, on tourne la bouteille doucement : un léger soupir, pas de « pop ».",""],
+["RA6","🫗","Pourquoi carafer un vin ?",["Pour séparer le dépôt et/ou aérer le vin","Pour le refroidir","Pour ajouter du sucre","Pour le rendre pétillant"],"Carafer : retirer le dépôt (vieux rouges, Porto Vintage) et aérer un vin jeune et fermé.",""],
+["RA6","🔒","Comment conserver une bouteille ouverte de vin tranquille ?",["Avec une pompe à vide ou un gaz inerte, au frais","À côté du four","Débouchée au soleil","Bouchée, à température ambiante"],"Retirer l’air (vide) ou le remplacer par un gaz inerte ralentit l’oxydation.",""],
+["RA6","📦","Quel défaut donne une odeur de carton mouillé ou de cave humide ?",["Le goût de bouchon (TCA)","L’oxydation","Le vin cuit par la chaleur","L’excès de soufre"],"Le TCA (goût de bouchon) écrase le fruit et donne une odeur de carton mouillé, de moisi.","TCA = « T’as un Carton Abîmé » 📦."],
+["RA6","🍎","Quels sont les signes d’un vin oxydé ?",["Couleur brunie, perte de fruit, notes de pomme blette","Odeur de carton mouillé","Bulles inattendues","Couleur plus violette"],"L’oxydation brunit le vin et éteint le fruit frais.",""],
+["RA6","🔥","Quels sont les signes d’un vin abîmé par la chaleur ?",["Arômes de fruits cuits ou confits, bouchon parfois poussé","Odeur de carton mouillé","Couleur plus violette","Bulles fines"],"La chaleur « cuit » le vin : fruits confiturés, bouchon qui remonte.",""],
+["RA6","🍰","Quel est l’effet du sucre d’un plat sur le vin ?",["Le vin paraît plus sec, plus acide et plus amer","Le vin paraît plus doux et fruité","Le vin paraît moins acide","Le vin paraît moins amer"],"Règle : le vin doit être au moins aussi doux que le plat, sinon il paraît aigre et maigre.","Dessert 🍰 = vin AU MOINS aussi doux."],
+["RA6","🍄","Quel est l’effet de l’umami (champignons, œuf, sauce soja…) sur le vin ?",["Plus amer, plus astringent, plus acide, plus brûlant","Plus doux et plus fruité","Moins acide","Aucun effet"],"Umami et sucre « durcissent » le vin. Sel et acidité « l’adoucissent ».","SUCRE + UMAMI = DURS 😠 ; SEL + ACIDE = AMIS 😊."],
+["RA6","🧂","Quel est l’effet du sel d’un plat sur le vin ?",["Le vin paraît moins amer et moins acide, plus fruité","Le vin paraît plus amer","Le vin paraît plus tannique","Le vin paraît plus alcoolisé"],"Le sel est l’ami du vin : il adoucit tanins et acidité.",""],
+["RA6","🍋","Quel est l’effet de l’acidité d’un plat sur le vin ?",["Le vin paraît moins acide, plus doux et plus fruité","Le vin paraît plus acide","Le vin paraît plus tannique","Le vin paraît plus amer"],"Un plat acide demande un vin au moins aussi acide, sinon le vin paraît plat.",""],
+["RA6","🌶️","Quel est l’effet d’un plat pimenté sur le vin ?",["Il accentue la brûlure de l’alcool et l’amertume","Il rend le vin plus doux","Il atténue l’alcool","Il rend le vin moins amer"],"Piment : éviter les vins très alcoolisés et tanniques ; un blanc frais légèrement doux fonctionne bien.","Piment 🌶️ + alcool 🔥 = incendie."],
+["RA6","🧀","Quel vin s’accorde bien avec un plat gras ou riche ?",["Un vin acide ou tannique qui « coupe » le gras","Un vin très léger et neutre uniquement","N’importe quel vin doux","Un vin sans acidité"],"L’acidité et les tanins rafraîchissent le palais face au gras.",""],
+["RA6","⚖️","Quel principe général pour l’intensité des saveurs ?",["Plat intense avec vin intense, plat délicat avec vin délicat","Plat intense avec vin très léger","Toujours un vin rouge corsé","Toujours un blanc"],"On équilibre l’intensité pour qu’aucun des deux n’écrase l’autre.",""],
+["RA6","🐟","Pourquoi éviter un rouge très tannique avec un poisson ?",["Cela peut donner un goût métallique et amer","Le poisson devient sucré","Le vin paraît plus doux","Le poisson paraît plus salé"],"Tanins + poisson (surtout gras ou umami) = goût métallique désagréable.",""],
+["RA6","🥃","Avec quel Xérès servir des amandes et des olives à l’apéritif ?",["Un Fino bien frais","Un Cream","Un PX","Un Porto Vintage"],"Le Fino, sec, salin, servi frais, est l’apéritif classique.",""],
+];
+// Questions au format de l’examen : formulations négatives, « quelle description correspond le mieux », pièges entre régions voisines.
+const Q5 = [
+// ---------- RA1 ----------
+["RA1","🌡️","Laquelle de ces affirmations sur les climats frais est FAUSSE ?",["Les vins y ont en général plus d’alcool","Les vins y ont en général plus d’acidité","Les raisins y mûrissent plus lentement","Les arômes y sont plutôt de fruits verts ou d’agrumes"],"En climat frais, moins de sucre donc MOINS d’alcool. Lis bien « FAUSSE » : c’est un piège fréquent à l’examen.","Dans une question négative, cherche l’intrus : 3 réponses vont ensemble, une non."],
+["RA1","🗺️","Lequel de ces facteurs ne rafraîchit PAS un vignoble ?",["Une pente orientée vers l’équateur","L’altitude","Un courant océanique froid","Le brouillard"],"Une pente tournée vers l’équateur reçoit plus de soleil : elle réchauffe. Les trois autres rafraîchissent.",""],
+["RA1","📜","Laquelle de ces mentions est une indication géographique protégée (IGP) ?",["IGT","DOCG","AOC","DOCa"],"IGT (Italie) = IGP. DOCG, AOC et DOCa sont des AOP.","IGT, IGP, Vin de Pays, Vino de la Tierra, Landwein : la « deuxième marche »."],
+["RA1","📜","Laquelle de ces mentions est une appellation d’origine protégée (AOP) ?",["DO","IGT","Vin de Pays","Vino de la Tierra"],"DO (Espagne) = AOP. Les trois autres sont des IGP.",""],
+["RA1","🍇","Lequel de ces changements N’ARRIVE PAS pendant la maturation des raisins noirs ?",["L’acidité augmente","Le sucre augmente","La couleur s’intensifie","Les tanins mûrissent"],"Pendant la maturation, l’acidité BAISSE.",""],
+// ---------- RA2 ----------
+["RA2","🧈","Laquelle de ces techniques n’est PAS utilisée pour donner de la richesse et de la texture à un chardonnay ?",["La macération carbonique","La fermentation malolactique","Le bâtonnage sur lies","L’élevage en fût de chêne"],"La macération carbonique s’utilise pour les rouges fruités (Beaujolais), pas pour le chardonnay.",""],
+["RA2","🍷","Quelle étape distingue la vinification d’un rouge de celle d’un blanc ?",["La fermentation avec les peaux","La fermentation alcoolique","L’assemblage","La mise en bouteille"],"Rouge : les peaux macèrent pendant la fermentation pour donner couleur et tanins.",""],
+["RA2","🛢️","Un vin vinifié et élevé uniquement en cuve inox aura le plus probablement…",["Des arômes de fruit frais, sans notes boisées","Des arômes de vanille et de toast","Des arômes tertiaires de cuir","Une couleur ambrée"],"L’inox est neutre : il préserve le fruit primaire.",""],
+["RA2","🍯","Lequel de ces vins doux n’est PAS fait à partir de raisins botrytisés ?",["Recioto di Soave","Sauternes","Tokaji Aszú","Trockenbeerenauslese"],"Le Recioto di Soave est fait avec des raisins séchés (passerillage), pas avec de la pourriture noble.",""],
+["RA2","🟤","Quelle combinaison décrit le mieux un vin rouge très âgé ?",["Couleur grenat ou tuilée, arômes de sous-bois et de cuir, tanins assouplis","Couleur violette, fruits rouges frais, tanins fermes","Couleur rubis, arômes de banane","Couleur pourpre, arômes de vanille et de noix de coco"],"Vieillir : la couleur passe vers le grenat puis le tuilé, les tanins s’assouplissent, les arômes deviennent tertiaires.",""],
+// ---------- RA3 ----------
+["RA3","🍋","Quel cépage donne des vins blancs réputés à la fois en Allemagne et en Australie ?",["Le riesling","Le chardonnay","Le sauvignon blanc","Le pinot gris"],"Question type de l’examen officiel. Riesling : Mosel, Rheingau, Pfalz / Clare Valley, Eden Valley.",""],
+["RA3","🏷️","Dans laquelle de ces régions un vin peut-il être étiqueté « Grand Cru » ?",["Chablis","Sancerre","Rioja","Mendoza"],"Question type de l’examen officiel. Chablis fait partie de la Bourgogne, qui utilise Premier Cru et Grand Cru.","Grand Cru : Bourgogne (dont Chablis), Alsace Grand Cru, et Grand Cru Classé à Bordeaux."],
+["RA3","🍷","Lequel de ces vins n’est PAS fait à base de pinot noir ?",["Pauillac","Gevrey-Chambertin","Pommard","Nuits-Saint-Georges"],"Pauillac est sur la rive gauche de Bordeaux : cabernet sauvignon en majorité.",""],
+["RA3","🌿","Lequel de ces vins n’est PAS à base de sauvignon blanc ?",["Pouilly-Fuissé","Sancerre","Pouilly-Fumé","Touraine (blanc)"],"Pouilly-Fuissé (Mâconnais) = chardonnay. Le piège le plus classique avec Pouilly-Fumé.",""],
+["RA3","🦘","Laquelle de ces régions australiennes n’est PAS réputée pour le riesling ?",["Barossa Valley","Clare Valley","Eden Valley","Elles le sont toutes les trois"],"Barossa Valley est connue pour le shiraz et le grenache. Le riesling vient surtout de Clare et Eden Valley.",""],
+["RA3","🇨🇱","Laquelle de ces régions chiliennes est la plus fraîche, plutôt réputée pour les blancs et le pinot noir ?",["Casablanca","Maipo","Colchagua","Valle Central"],"Casablanca est proche du Pacifique. Maipo et Colchagua sont plus chaudes, pour le cabernet et le merlot.",""],
+["RA3","🍷","Quelle description correspond le mieux à un pinot noir de Bourgogne ?",["Couleur claire, acidité élevée, tanins faibles à moyens, fraise et framboise","Couleur très foncée, tanins élevés, cassis et menthe","Corps plein, alcool élevé, fruits noirs cuits et réglisse","Couleur moyenne, poivre noir et fruits noirs"],"Bourgogne rouge = pinot noir : léger en couleur, acide, fruits rouges, puis sous-bois.",""],
+["RA3","🫐","Quelle description correspond le mieux à un vin de Pauillac ?",["Assemblage dominé par le cabernet sauvignon : cassis, tanins élevés, élevé en chêne","Pinot noir léger aux fruits rouges","Merlot souple et fruité, peu tannique","Syrah poivrée du Rhône"],"Pauillac (Haut-Médoc, rive gauche) : cabernet sauvignon dominant, grand vin de garde.",""],
+["RA3","🍫","Quelle description correspond le mieux à un shiraz de Barossa Valley ?",["Couleur profonde, corps plein, alcool élevé, mûre, réglisse, chocolat","Couleur claire, acidité élevée, fraise","Corps léger, poivron vert, framboise","Blanc sec aux arômes d’agrumes"],"Barossa : climat chaud, shiraz très mûrs et puissants, souvent élevés en chêne américain.",""],
+["RA3","🍋","Quelle description correspond le mieux à un riesling de la Mosel, Kabinett ?",["Léger, peu alcoolisé, acidité élevée, légèrement doux, pomme et agrumes","Corsé, sec, boisé, beurré","Rouge léger aux fruits rouges","Liquoreux, botrytisé, miel et abricot"],"Kabinett = le niveau le moins mûr des Prädikats ; Mosel = léger, acide, souvent un peu de sucre.",""],
+["RA3","🇮🇹","Quelle description correspond le mieux à un pinot grigio des Delle Venezie ?",["Sec, léger, acidité moyenne à élevée, neutre, pomme verte","Doux, corsé, épicé, miel","Boisé, beurré, fruits tropicaux","Effervescent et doux"],"Pinot grigio italien : simple, léger, vif.",""],
+["RA3","🪜","Quel Prädikat allemand correspond aux raisins les plus mûrs (le plus de sucre) à la récolte ?",["Trockenbeerenauslese","Spätlese","Auslese","Kabinett"],"TBA : baies botrytisées et séchées, le plus haut niveau de sucre. Attention : « Trocken » seul veut dire sec, mais TBA est très doux !","Le mot le plus long = le plus sucré."],
+["RA3","🌵","Une étiquette allemande indique « Riesling Trocken ». Le vin est…",["Sec","Demi-sec","Doux","Liquoreux"],"Trocken = sec. Halbtrocken = demi-sec.",""],
+["RA3","🏰","Laquelle de ces mentions correspond à un classement de parcelles de vigne, et non de châteaux ?",["Grand Cru (Bourgogne)","Grand Cru Classé (Bordeaux)","Cru Bourgeois","Bordeaux Supérieur"],"En Bourgogne, ce sont les parcelles (les « climats ») qui sont classées. À Bordeaux, on classe des châteaux (Cru Bourgeois, Grand Cru Classé). Bordeaux Supérieur est une appellation.","Bordeaux classe les CHÂTEAUX, la Bourgogne classe les TERRES."],
+["RA3","🇳🇿","Laquelle de ces régions néo-zélandaises n’est PAS surtout réputée pour le pinot noir ?",["Hawke’s Bay","Central Otago","Martinborough","Marlborough"],"Hawke’s Bay est plus chaude : merlot, cabernet, chardonnay. Les trois autres sont des régions de pinot noir (Marlborough aussi pour le sauvignon).",""],
+["RA3","🌊","Quel cépage blanc est le plus associé à Margaret River, Adelaide Hills et Yarra Valley à la fois ?",["Le chardonnay","Le riesling","Le sémillon","Le chenin blanc"],"Trois régions australiennes fraîches ou maritimes réputées pour leurs chardonnays.",""],
+// ---------- RA4 ----------
+["RA4","🇮🇹","Lequel de ces vins n’est PAS à base de nebbiolo ?",["Barbera d’Asti","Barolo","Barbaresco","Aucun, ils le sont tous"],"Barbera d’Asti est fait avec le cépage barbera.",""],
+["RA4","🇮🇹","Lequel de ces vins n’est PAS à base de sangiovese ?",["Montepulciano d’Abruzzo","Chianti","Chianti Classico","Brunello di Montalcino"],"Montepulciano d’Abruzzo = cépage montepulciano (Abruzzes), pas sangiovese.",""],
+["RA4","🌹","Quelle description correspond le mieux à un Barolo ?",["Couleur claire, tanins et acidité très élevés, cerise, rose, goudron","Couleur profonde, tanins faibles, prune","Léger, fruité, banane et bonbon","Doux, raisins séchés, faible alcool"],"Barolo = nebbiolo : couleur pâle trompeuse, structure très puissante.",""],
+["RA4","🍇","Quelle description correspond le mieux à un Amarone della Valpolicella ?",["Sec, corps plein, alcool élevé, fruits séchés","Doux, léger, fruits rouges frais","Effervescent, doux","Léger, cerise rouge, à boire frais"],"Amarone : raisins corvina séchés, fermentés jusqu’au sec.",""],
+["RA4","🇪🇸","Lequel de ces vins est le plus susceptible d’être élevé en chêne américain ?",["Rioja Reserva","Rías Baixas","Prosecco","Fino"],"Le chêne américain (vanille, noix de coco) est traditionnel en Rioja.",""],
+["RA4","🇪🇸","Laquelle de ces régions espagnoles produit surtout du vin blanc ?",["Rías Baixas","Rioja","Ribera del Duero","Priorat"],"Rías Baixas = albariño. Les trois autres sont surtout des régions de rouge.",""],
+["RA4","🌍","Quelle association cépage-pays est FAUSSE ?",["Carmenère – Argentine","Malbec – Argentine","Pinotage – Afrique du Sud","Zinfandel – Californie"],"La carmenère est la spécialité du Chili, pas de l’Argentine.","Carmenère = Chili, Malbec = Mendoza (Argentine)."],
+["RA4","🌍","Quelle association appellation-cépage est FAUSSE ?",["Gavi – garganega","Soave – garganega","Condrieu – viognier","Vouvray – chenin blanc"],"Gavi = cortese. Soave = garganega.",""],
+["RA4","🌍","Quelle association appellation-cépage est FAUSSE ?",["Rías Baixas – verdejo","Tokaj – furmint","Fiano di Avellino – fiano","Verdicchio dei Castelli di Jesi – verdicchio"],"Rías Baixas = albariño.",""],
+["RA4","🍑","Quel cépage blanc est le plus aromatique, avec des notes de rose et de litchi ?",["Le gewurztraminer","Le chenin blanc","Le cortese","Le sémillon"],"Gewurztraminer : très aromatique, peu acide, corps plein.",""],
+["RA4","🍷","Quel vin du Beaujolais se situe au sommet de la hiérarchie ?",["Fleurie","Beaujolais Villages","Beaujolais","Beaujolais Nouveau"],"Fleurie est un cru du Beaujolais, le niveau le plus haut.",""],
+["RA4","🔥","Lequel de ces cépages noirs donne en général le plus d’alcool et le moins de couleur ?",["Le grenache","Le malbec","Le barbera","Le montepulciano"],"Grenache : beaucoup de sucre donc d’alcool, mais une couleur souvent légère.",""],
+// ---------- RA5 ----------
+["RA5","🍾","Lequel de ces effervescents est fait par la méthode en cuve ?",["Prosecco","Champagne","Cava","Cap Classique"],"Prosecco = méthode en cuve. Champagne, Cava et Cap Classique = méthode traditionnelle.",""],
+["RA5","🍾","Lequel de ces effervescents est le plus susceptible d’avoir des arômes de brioche et de biscuit ?",["Un Champagne millésimé","Un Prosecco","Un Asti","Un effervescent de méthode en cuve"],"Les notes de brioche viennent d’un long élevage sur lies, en méthode traditionnelle.",""],
+["RA5","🍑","Quelle description correspond le mieux à un Asti ?",["Doux, faible en alcool, arômes de raisin, de fleurs et de pêche","Sec, brioché, élevé longtemps sur lies","Rouge effervescent et tannique","Sec, poire et pomme, méthode traditionnelle"],"Asti : muscat, méthode en cuve, environ 7 % d’alcool, doux.",""],
+["RA5","🍂","Quelle description correspond le mieux à un Porto Tawny ?",["Doux, avec des arômes de fruits secs et de noix","Sec, pâle, arômes d’amande et de pain","Doux, rouge intense, fruits noirs frais","Effervescent, arômes de brioche"],"Question type de l’examen officiel. Tawny : élevage oxydatif en fût, couleur tuilée, noix, caramel, fruits secs.",""],
+["RA5","🥨","Quelle description correspond le mieux à un Fino ?",["Sec, pâle, arômes d’amande et de pain, à servir frais","Doux, brun, raisins secs et figue","Doux, rouge, fruits noirs","Sec, brun, noix et caramel"],"Fino : élevage sous flor, très pâle et sec.",""],
+["RA5","🥃","Lequel de ces Xérès est doux ?",["Cream","Fino","Amontillado","Oloroso"],"Fino, Amontillado et Oloroso sont secs. Pale Cream, Medium, Cream et PX sont doux.",""],
+["RA5","🍷","Lequel de ces Portos est mis en bouteille jeune et demande le plus de temps de garde ?",["Vintage","LBV","Tawny 10 ans","Ruby"],"Le Vintage est mis en bouteille après environ 2 ans et vieillit des décennies en bouteille.",""],
+// ---------- RA6 ----------
+["RA6","🧊","Quelle est la température de service idéale d’un vin doux ?",["Bien frais (6-8 °C)","Frais (10-13 °C)","Température ambiante","Légèrement frais (13 °C)"],"Question type de l’examen officiel. Vins doux : bien frais.",""],
+["RA6","🍽️","Avec un dessert très sucré, quel vin choisir ?",["Un vin au moins aussi doux que le dessert","Un vin rouge sec et tannique","Un vin blanc sec et acide","Un effervescent Brut"],"Un vin moins doux que le plat paraîtrait maigre, acide et amer.",""],
+["RA6","🧂","Quel élément d’un plat rend un vin plus fruité et moins amer ?",["Le sel","Le sucre","L’umami","Le piment"],"Le sel et l’acidité « adoucissent » le vin ; le sucre et l’umami le « durcissent ».",""],
+["RA6","📦","Un vin sent le carton mouillé et le fruit est éteint. Quel est le défaut le plus probable ?",["Goût de bouchon (TCA)","Oxydation","Vin abîmé par la chaleur","Refermentation en bouteille"],"TCA : moisi, carton mouillé, fruit masqué.",""],
+];
+
+const Q=[...Q1,...Q2,...Q3,...Q4,...Q5];
+
+const RA={RA1:["🍇","Vigne et climat",5],RA2:["🧫","Vinification",4],RA3:["🍷","8 cépages principaux",19],RA4:["🌍","Cépages régionaux",12],RA5:["🍾","Effervescents et mutés",6],RA6:["🧀","Service et accords",4]};
+// État : progress[id] = {b: boîte 0..3, n: vues, w: erreurs}
+const KEY="wset2qcm_v1";
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.p=S.p||{};S.best=S.best||0;S.exams=S.exams||[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const P=i=>S.p[i]||(S.p[i]={b:0,n:0,w:0});
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mastered=ids=>ids.filter(i=>S.p[i]&&S.p[i].b>=2).length;
+const ALL=Q.map((_,i)=>i);
+const byRA=r=>ALL.filter(i=>Q[i][0]===r);
+
+let mode=null; // {type:'play'|'exam'|'errors', pool, list, idx, streak, answers, end}
+
+function home(){
+  mode=null;clearInterval(window._t);
+  const m=mastered(ALL), errs=ALL.filter(i=>S.p[i]&&S.p[i].b===0&&S.p[i].w>0).length, pc=Math.round(m/Q.length*100);
+  const last=S.exams.slice(-1)[0];
+  const rows=Object.keys(RA).map(r=>{const ids=byRA(r),k=mastered(ids);return `<button class="row" onclick="play('${r}')"><span class="rn">${r.replace("RA","")}</span><span class="rt"><b>${RA[r][1]}</b><span class="mute">${RA[r][2]} questions à l’examen · ${k}/${ids.length} maîtrisées</span><span class="bar thin"><i style="width:${k/ids.length*100}%"></i></span></span></button>`}).join("");
+  app.innerHTML=`
+  <section class="hero">
+    <div class="eyebrow">Niveau 2 en vins</div>
+    <h1>Révisions WSET</h1>
+    <div class="prog"><div class="big-n">${pc}<small>%</small></div><div><b>${m} question${m>1?"s":""} maîtrisée${m>1?"s":""} sur ${Q.length}</b><br><span>Record de bonnes réponses d’affilée : ${S.best}${last!=null?` · dernier examen blanc : ${last}/50`:""}</span></div></div>
+    <div class="bar light"><i style="width:${pc}%"></i></div>
+  </section>
+  <button class="big" onclick="play()">Réviser<small>Questions à la suite, sans fin</small></button>
+  <button class="big alt" onclick="exam()">Examen blanc<small>50 questions en 60 minutes, comme le jour J</small></button>
+  ${errs?`<button class="big ghost" onclick="play('ERR')">Revoir mes erreurs<small>${errs} question${errs>1?"s":""} à retravailler</small></button>`:""}
+  <h2>Par thème</h2>
+  <div class="rows">${rows}</div>
+  <p class="mute center" style="margin-top:22px">Fonctionne sans connexion. Ta progression reste sur ce téléphone.<br><a href="#" onclick="sure(this,reset);return false">Remettre à zéro</a></p>`;
+}
+function reset(){S={p:{},best:0,exams:[]};save();home()}
+function sure(el,fn){if(el.dataset.s){fn()}else{el.dataset.s=1;const t=el.textContent;el.textContent="Sûr ? Appuie encore";setTimeout(()=>{if(el.isConnected){delete el.dataset.s;el.textContent=t}},3000)}}
+
+// ---------- Mode Jouer (révision espacée simple) ----------
+function pick(pool,lastId){
+  // poids : jamais vue 3, ratée 6, vue 1 fois réussie 2, maîtrisée 0.4, très maîtrisée 0.15
+  const W={0:3,1:2,2:0.4,3:0.15};
+  let tot=0;const ws=pool.map(i=>{if(i===lastId)return 0;const p=S.p[i];let w=!p?3:(p.b===0&&p.w>0?6:W[p.b]);tot+=w;return w});
+  let r=Math.random()*tot;for(let k=0;k<pool.length;k++){r-=ws[k];if(r<=0)return pool[k]}
+  return pool[0];
+}
+function play(r){
+  let pool=ALL,label="Tout le programme";
+  if(r==="ERR"){pool=ALL.filter(i=>S.p[i]&&S.p[i].b===0&&S.p[i].w>0);label="Mes erreurs"}
+  else if(r){pool=byRA(r);label=RA[r][1]}
+  if(!pool.length){home();return}
+  mode={type:"play",pool,label,streak:0,done:0,good:0,last:-1,errMode:r==="ERR"};
+  nextPlay();
+}
+function nextPlay(){
+  if(mode.errMode){mode.pool=mode.pool.filter(i=>S.p[i].b===0);if(!mode.pool.length){alertDone();return}}
+  const id=pick(mode.pool,mode.last);mode.last=id;showQ(id);
+}
+function alertDone(){app.innerHTML=`<div class="card center"><p class="q">Plus aucune erreur à revoir. Bravo !</p></div><button class="big" onclick="home()">Accueil</button>`}
+
+function showQ(id){
+  const q=Q[id];const order=shuffle([0,1,2,3]);mode.cur={id,order,answered:false};
+  const head=mode.type==="exam"
+    ?`<span>Question ${mode.idx+1}/50</span><span id="timer"></span><button onclick="sure(this,home)">✕ Quitter</button>`
+    :`<button onclick="home()">‹ Accueil</button><span>${esc(mode.label)}</span><span>Série : ${mode.streak}</span>`;
+  app.innerHTML=`<div class="top">${head}</div>
+  <div class="card"><div class="emoji">${q[1]}</div><p class="q">${esc(q[2])}</p>
+  ${order.map((o,k)=>`<button class="opt" id="o${k}" onclick="answer(${k})">${esc(q[3][o])}</button>`).join("")}
+  <div id="fb"></div></div><div id="nx" class="next"></div>`;
+  if(mode.type==="exam")tick();
+  window.scrollTo(0,0);
+}
+function answer(k){
+  const c=mode.cur;if(c.answered)return;c.answered=true;
+  const q=Q[c.id];const ok=c.order[k]===0;const p=P(c.id);p.n++;
+  if(mode.type==="exam"){
+    mode.answers[mode.idx]={id:c.id,ok,chosen:q[3][c.order[k]]};
+    if(ok)p.b=Math.min(3,p.b+1);else{p.b=0;p.w++}save();
+    document.getElementById("o"+k).classList.add("sel");
+    setTimeout(()=>{mode.idx++;mode.idx>=50?endExam():showQ(mode.list[mode.idx])},180);
+    return;
+  }
+  if(ok){p.b=Math.min(3,p.b+1);mode.streak++;mode.good++;if(mode.streak>S.best)S.best=mode.streak}
+  else{p.b=0;p.w++;mode.streak=0}
+  mode.done++;save();
+  c.order.forEach((o,j)=>{const b=document.getElementById("o"+j);if(o===0)b.classList.add("ok");else if(j===k)b.classList.add("ko")});
+  document.getElementById("fb").innerHTML=`<div class="fb ${ok?"ok":"ko"}"><b>${ok?"Bonne réponse.":"Raté."}</b> ${esc(q[4])}</div>${q[5]?`<div class="tip"><b>Astuce :</b> ${esc(q[5])}</div>`:""}`;
+  document.getElementById("nx").innerHTML=`<button class="big" onclick="nextPlay()">Suivante →<small>${mode.good}/${mode.done} bonnes réponses cette session</small></button>`;
+  document.getElementById("nx").scrollIntoView({behavior:"smooth",block:"end"});
+}
+
+// ---------- Examen blanc ----------
+function exam(){
+  let list=[];
+  for(const r in RA){list=list.concat(shuffle(byRA(r)).slice(0,RA[r][2]))}
+  mode={type:"exam",list:shuffle(list),idx:0,answers:[],end:Date.now()+60*60*1000};
+  showQ(mode.list[0]);
+  clearInterval(window._t);window._t=setInterval(tick,1000);
+}
+function tick(){
+  if(!mode||mode.type!=="exam")return clearInterval(window._t);
+  const s=Math.max(0,Math.round((mode.end-Date.now())/1000));
+  const el=document.getElementById("timer");if(el)el.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+  if(s<=0)endExam();
+}
+function endExam(){
+  clearInterval(window._t);
+  const a=mode.answers,score=a.filter(x=>x&&x.ok).length,pct=score*2;
+  let m,e;if(pct>=85){m="Réussite avec distinction";e="🏆"}else if(pct>=70){m="Réussite avec mérite";e="🥈"}else if(pct>=55){m="Réussite";e="✅"}else if(pct>=45){m="Échec";e="😬"}else{m="Échec non classé";e="📚"}
+  S.exams.push(score);save();
+  const per={};mode.list.forEach((id,i)=>{const r=Q[id][0];per[r]=per[r]||[0,0];per[r][1]++;if(a[i]&&a[i].ok)per[r][0]++});
+  const wrong=mode.list.map((id,i)=>({id,a:a[i]})).filter(x=>!x.a||!x.a.ok);
+  app.innerHTML=`<div class="card center"><div class="score">${score}/50</div><p class="q" style="margin:0">${m}</p><p class="mute">${pct} % · seuil 55 % (28) · mérite 70 % (35) · distinction 85 % (43)</p></div>
+  <div class="card">${Object.keys(RA).map(r=>`<div class="top" style="margin:4px 0"><span>${RA[r][1]}</span><b style="color:var(--ink)">${per[r]?per[r][0]:0}/${per[r]?per[r][1]:0}</b></div>`).join("")}</div>
+  <button class="big" onclick="home()">Accueil</button>
+  ${wrong.length?`<div class="card"><p class="q">Tes ${wrong.length} erreurs</p>${wrong.map(w=>{const q=Q[w.id];return `<div class="rev"><span class="tag">${q[0]}</span> <b>${esc(q[2])}</b><br>${w.a?`Ta réponse : ${esc(w.a.chosen)}<br>`:"Pas répondu<br>"}Bonne réponse : <b>${esc(q[3][0])}</b><div class="mute">${esc(q[4])}</div>${q[5]?`<div class="tip"><b>Astuce :</b> ${esc(q[5])}</div>`:""}</div>`}).join("")}</div>`:""}`;
+  mode=null;window.scrollTo(0,0);
+}
+home();
+try{if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js")}catch(e){}
+</script>
+</body>
+</html>

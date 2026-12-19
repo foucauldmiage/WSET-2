@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#5b1a2e">
+<title>WSET 2 QCM</title>
+<meta name="claude:search" content="Application de révision en QCM pour l’examen WSET niveau 2 en vins, en français. On répond à des questions à choix multiple avec explication et astuce mnémotechnique, en mode révision sans fin ou en examen blanc chronométré de 50 questions. Interface mobile sobre couleur bordeaux, progression gardée sur l’appareil.">
+<style>
+:root{--bg:#faf6f2;--card:#fff;--ink:#2a1a1f;--mute:#7a6a70;--wine:#7b1e3a;--wine2:#5b1a2e;--ok:#1f8a4c;--okbg:#e3f5ea;--ko:#c0392b;--kobg:#fde8e6;--line:#eadfd8}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1214;--card:#261a1e;--ink:#f3e9ec;--mute:#b5a2a8;--wine:#d4567a;--wine2:#3a1520;--okbg:#173a26;--kobg:#45201c;--line:#3a2a30}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+header h1{font-size:20px;margin:0}
+.pill{font-size:14px;color:var(--mute)}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.big{display:block;width:100%;padding:20px;border-radius:18px;font-size:20px;font-weight:700;margin:10px 0;color:#fff;background:var(--wine)}
+.big small{display:block;font-weight:400;font-size:14px;opacity:.85;margin-top:2px}
+.big.alt{background:var(--wine2)}
+.big.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:10px 0}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:left;font-size:15px}
+.chip b{display:block}
+.chip span{color:var(--mute);font-size:13px}
+.emoji{font-size:54px;text-align:center;line-height:1;margin:6px 0 10px}
+.q{font-size:20px;font-weight:650;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;padding:15px 16px;margin:9px 0;border-radius:14px;background:var(--card);border:2px solid var(--line);font-size:17px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.ko{background:var(--kobg);border-color:var(--ko)}
+.opt.sel{border-color:var(--wine)}
+.fb{border-radius:14px;padding:14px;margin-top:12px;font-size:16px}
+.fb.ok{background:var(--okbg)} .fb.ko{background:var(--kobg)}
+.tip{margin-top:10px;padding:12px;border-radius:12px;background:rgba(255,200,0,.15);border:1px dashed #d9a400;font-size:16px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute);margin-bottom:8px}
+.top button{background:none;color:var(--mute);font-size:15px;padding:6px 0}
+.next{position:sticky;bottom:10px}
+.score{font-size:48px;font-weight:800;text-align:center;margin:6px 0}
+.center{text-align:center}
+.mute{color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;background:var(--line);color:var(--mute)}
+.rev{border-top:1px solid var(--line);padding:12px 0}
+.rev:first-child{border-top:0}
+a{color:var(--wine)}
+.hero{background:var(--wine2);color:#fff;border-radius:22px;padding:22px 20px 20px;margin:4px 0 14px}
+.eyebrow{font-size:14px;opacity:.75}
+.hero h1{font:700 34px/1.05 Georgia,"Times New Roman",serif;margin:4px 0 18px}
+.prog{display:flex;gap:14px;align-items:center;font-size:15px;margin-bottom:12px}
+.prog span{opacity:.8;font-size:14px}
+.big-n{font:700 46px/1 Georgia,serif}.big-n small{font-size:22px}
+.bar.light{background:rgba(255,255,255,.2)}.bar.light i{background:#f4c9d4}
+.bar.thin{height:5px;display:block;margin-top:8px}
+h2{font:700 20px Georgia,serif;margin:22px 0 8px}
+.rows{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.row{display:flex;gap:14px;width:100%;text-align:left;padding:14px 16px;background:none;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.rn{flex:none;width:34px;height:34px;border-radius:50%;background:var(--bg);color:var(--wine);font:700 17px Georgia,serif;display:grid;place-items:center}
+.rt{flex:1}.rt b{display:block;font-size:16px}.rt .mute{font-size:13px}
+.big{text-align:left}
+
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/*DATA*/
+const RA={RA1:["🍇","Vigne et climat",5],RA2:["🧫","Vinification",4],RA3:["🍷","8 cépages principaux",19],RA4:["🌍","Cépages régionaux",12],RA5:["🍾","Effervescents et mutés",6],RA6:["🧀","Service et accords",4]};
+// État : progress[id] = {b: boîte 0..3, n: vues, w: erreurs}
+const KEY="wset2qcm_v1";
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.p=S.p||{};S.best=S.best||0;S.exams=S.exams||[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const P=i=>S.p[i]||(S.p[i]={b:0,n:0,w:0});
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mastered=ids=>ids.filter(i=>S.p[i]&&S.p[i].b>=2).length;
+const ALL=Q.map((_,i)=>i);
+const byRA=r=>ALL.filter(i=>Q[i][0]===r);
+
+let mode=null; // {type:'play'|'exam'|'errors', pool, list, idx, streak, answers, end}
+
+function home(){
+  mode=null;clearInterval(window._t);
+  const m=mastered(ALL), errs=ALL.filter(i=>S.p[i]&&S.p[i].b===0&&S.p[i].w>0).length, pc=Math.round(m/Q.length*100);
+  const last=S.exams.slice(-1)[0];
+  const rows=Object.keys(RA).map(r=>{const ids=byRA(r),k=mastered(ids);return `<button class="row" onclick="play('${r}')"><span class="rn">${r.replace("RA","")}</span><span class="rt"><b>${RA[r][1]}</b><span class="mute">${RA[r][2]} questions à l’examen · ${k}/${ids.length} maîtrisées</span><span class="bar thin"><i style="width:${k/ids.length*100}%"></i></span></span></button>`}).join("");
+  app.innerHTML=`
+  <section class="hero">
+    <div class="eyebrow">Niveau 2 en vins</div>
+    <h1>Révisions WSET</h1>
+    <div class="prog"><div class="big-n">${pc}<small>%</small></div><div><b>${m} question${m>1?"s":""} maîtrisée${m>1?"s":""} sur ${Q.length}</b><br><span>Record de bonnes réponses d’affilée : ${S.best}${last!=null?` · dernier examen blanc : ${last}/50`:""}</span></div></div>
+    <div class="bar light"><i style="width:${pc}%"></i></div>
+  </section>
+  <button class="big" onclick="play()">Réviser<small>Questions à la suite, sans fin</small></button>
+  <button class="big alt" onclick="exam()">Examen blanc<small>50 questions en 60 minutes, comme le jour J</small></button>
+  ${errs?`<button class="big ghost" onclick="play('ERR')">Revoir mes erreurs<small>${errs} question${errs>1?"s":""} à retravailler</small></button>`:""}
+  <h2>Par thème</h2>
+  <div class="rows">${rows}</div>
+  <p class="mute center" style="margin-top:22px">Fonctionne sans connexion. Ta progression reste sur ce téléphone.<br><a href="#" onclick="sure(this,reset);return false">Remettre à zéro</a></p>`;
+}
+function reset(){S={p:{},best:0,exams:[]};save();home()}
+function sure(el,fn){if(el.dataset.s){fn()}else{el.dataset.s=1;const t=el.textContent;el.textContent="Sûr ? Appuie encore";setTimeout(()=>{if(el.isConnected){delete el.dataset.s;el.textContent=t}},3000)}}
+
+// ---------- Mode Jouer (révision espacée simple) ----------
+function pick(pool,lastId){
+  // poids : jamais vue 3, ratée 6, vue 1 fois réussie 2, maîtrisée 0.4, très maîtrisée 0.15
+  const W={0:3,1:2,2:0.4,3:0.15};
+  let tot=0;const ws=pool.map(i=>{if(i===lastId)return 0;const p=S.p[i];let w=!p?3:(p.b===0&&p.w>0?6:W[p.b]);tot+=w;return w});
+  let r=Math.random()*tot;for(let k=0;k<pool.length;k++){r-=ws[k];if(r<=0)return pool[k]}
+  return pool[0];
+}
+function play(r){
+  let pool=ALL,label="Tout le programme";
+  if(r==="ERR"){pool=ALL.filter(i=>S.p[i]&&S.p[i].b===0&&S.p[i].w>0);label="Mes erreurs"}
+  else if(r){pool=byRA(r);label=RA[r][1]}
+  if(!pool.length){home();return}
+  mode={type:"play",pool,label,streak:0,done:0,good:0,last:-1,errMode:r==="ERR"};
+  nextPlay();
+}
+function nextPlay(){
+  if(mode.errMode){mode.pool=mode.pool.filter(i=>S.p[i].b===0);if(!mode.pool.length){alertDone();return}}
+  const id=pick(mode.pool,mode.last);mode.last=id;showQ(id);
+}
+function alertDone(){app.innerHTML=`<div class="card center"><p class="q">Plus aucune erreur à revoir. Bravo !</p></div><button class="big" onclick="home()">Accueil</button>`}
+
+function showQ(id){
+  const q=Q[id];const order=shuffle([0,1,2,3]);mode.cur={id,order,answered:false};
+  const head=mode.type==="exam"
+    ?`<span>Question ${mode.idx+1}/50</span><span id="timer"></span><button onclick="sure(this,home)">✕ Quitter</button>`
+    :`<button onclick="home()">‹ Accueil</button><span>${esc(mode.label)}</span><span>Série : ${mode.streak}</span>`;
+  app.innerHTML=`<div class="top">${head}</div>
+  <div class="card"><div class="emoji">${q[1]}</div><p class="q">${esc(q[2])}</p>
+  ${order.map((o,k)=>`<button class="opt" id="o${k}" onclick="answer(${k})">${esc(q[3][o])}</button>`).join("")}
+  <div id="fb"></div></div><div id="nx" class="next"></div>`;
+  if(mode.type==="exam")tick();
+  window.scrollTo(0,0);
+}
+function answer(k){
+  const c=mode.cur;if(c.answered)return;c.answered=true;
+  const q=Q[c.id];const ok=c.order[k]===0;const p=P(c.id);p.n++;
+  if(mode.type==="exam"){
+    mode.answers[mode.idx]={id:c.id,ok,chosen:q[3][c.order[k]]};
+    if(ok)p.b=Math.min(3,p.b+1);else{p.b=0;p.w++}save();
+    document.getElementById("o"+k).classList.add("sel");
+    setTimeout(()=>{mode.idx++;mode.idx>=50?endExam():showQ(mode.list[mode.idx])},180);
+    return;
+  }
+  if(ok){p.b=Math.min(3,p.b+1);mode.streak++;mode.good++;if(mode.streak>S.best)S.best=mode.streak}
+  else{p.b=0;p.w++;mode.streak=0}
+  mode.done++;save();
+  c.order.forEach((o,j)=>{const b=document.getElementById("o"+j);if(o===0)b.classList.add("ok");else if(j===k)b.classList.add("ko")});
+  document.getElementById("fb").innerHTML=`<div class="fb ${ok?"ok":"ko"}"><b>${ok?"Bonne réponse.":"Raté."}</b> ${esc(q[4])}</div>${q[5]?`<div class="tip"><b>Astuce :</b> ${esc(q[5])}</div>`:""}`;
+  document.getElementById("nx").innerHTML=`<button class="big" onclick="nextPlay()">Suivante →<small>${mode.good}/${mode.done} bonnes réponses cette session</small></button>`;
+  document.getElementById("nx").scrollIntoView({behavior:"smooth",block:"end"});
+}
+
+// ---------- Examen blanc ----------
+function exam(){
+  let list=[];
+  for(const r in RA){list=list.concat(shuffle(byRA(r)).slice(0,RA[r][2]))}
+  mode={type:"exam",list:shuffle(list),idx:0,answers:[],end:Date.now()+60*60*1000};
+  showQ(mode.list[0]);
+  clearInterval(window._t);window._t=setInterval(tick,1000);
+}
+function tick(){
+  if(!mode||mode.type!=="exam")return clearInterval(window._t);
+  const s=Math.max(0,Math.round((mode.end-Date.now())/1000));
+  const el=document.getElementById("timer");if(el)el.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+  if(s<=0)endExam();
+}
+function endExam(){
+  clearInterval(window._t);
+  const a=mode.answers,score=a.filter(x=>x&&x.ok).length,pct=score*2;
+  let m,e;if(pct>=85){m="Réussite avec distinction";e="🏆"}else if(pct>=70){m="Réussite avec mérite";e="🥈"}else if(pct>=55){m="Réussite";e="✅"}else if(pct>=45){m="Échec";e="😬"}else{m="Échec non classé";e="📚"}
+  S.exams.push(score);save();
+  const per={};mode.list.forEach((id,i)=>{const r=Q[id][0];per[r]=per[r]||[0,0];per[r][1]++;if(a[i]&&a[i].ok)per[r][0]++});
+  const wrong=mode.list.map((id,i)=>({id,a:a[i]})).filter(x=>!x.a||!x.a.ok);
+  app.innerHTML=`<div class="card center"><div class="score">${score}/50</div><p class="q" style="margin:0">${m}</p><p class="mute">${pct} % · seuil 55 % (28) · mérite 70 % (35) · distinction 85 % (43)</p></div>
+  <div class="card">${Object.keys(RA).map(r=>`<div class="top" style="margin:4px 0"><span>${RA[r][1]}</span><b style="color:var(--ink)">${per[r]?per[r][0]:0}/${per[r]?per[r][1]:0}</b></div>`).join("")}</div>
+  <button class="big" onclick="home()">Accueil</button>
+  ${wrong.length?`<div class="card"><p class="q">Tes ${wrong.length} erreurs</p>${wrong.map(w=>{const q=Q[w.id];return `<div class="rev"><span class="tag">${q[0]}</span> <b>${esc(q[2])}</b><br>${w.a?`❌ ${esc(w.a.chosen)}<br>`:"⏳ Pas répondu<br>"}✅ <b>${esc(q[3][0])}</b><div class="mute">${esc(q[4])}</div>${q[5]?`<div class="tip">💡 ${esc(q[5])}</div>`:""}</div>`}).join("")}</div>`:""}`;
+  mode=null;window.scrollTo(0,0);
+}
+home();
+</script>
+</body>
+</html>
